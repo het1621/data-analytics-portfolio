@@ -1,0 +1,16 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Raw Large Data Archives and Databases
+data/*.zip
+data/*.csv
+*.db
+*.duckdb
+*.sqlite3
