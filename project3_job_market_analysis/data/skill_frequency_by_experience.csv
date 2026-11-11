@@ -1,0 +1,49 @@
+Experience_Level,Skill,Postings_Count,Total_Postings_In_Tier,Frequency_Pct
+Entry-Level (0-2 yrs),SQL,394,394,100.0
+Entry-Level (0-2 yrs),Power BI,187,394,47.46
+Entry-Level (0-2 yrs),Tableau,142,394,36.04
+Entry-Level (0-2 yrs),Excel,148,394,37.56
+Entry-Level (0-2 yrs),Python,185,394,46.95
+Entry-Level (0-2 yrs),R,65,394,16.5
+Entry-Level (0-2 yrs),AWS,54,394,13.71
+Entry-Level (0-2 yrs),Azure,61,394,15.48
+Entry-Level (0-2 yrs),GCP,0,394,0.0
+Entry-Level (0-2 yrs),Snowflake,54,394,13.71
+Entry-Level (0-2 yrs),Alteryx,61,394,15.48
+Entry-Level (0-2 yrs),Looker,0,394,0.0
+Entry-Level (0-2 yrs),Git,0,394,0.0
+Entry-Level (0-2 yrs),ETL,394,394,100.0
+Entry-Level (0-2 yrs),Statistics,141,394,35.79
+Entry-Level (0-2 yrs),Machine Learning,65,394,16.5
+Mid-Level (3-5 yrs),SQL,365,365,100.0
+Mid-Level (3-5 yrs),Power BI,165,365,45.21
+Mid-Level (3-5 yrs),Tableau,142,365,38.9
+Mid-Level (3-5 yrs),Excel,118,365,32.33
+Mid-Level (3-5 yrs),Python,193,365,52.88
+Mid-Level (3-5 yrs),R,58,365,15.89
+Mid-Level (3-5 yrs),AWS,57,365,15.62
+Mid-Level (3-5 yrs),Azure,54,365,14.79
+Mid-Level (3-5 yrs),GCP,0,365,0.0
+Mid-Level (3-5 yrs),Snowflake,57,365,15.62
+Mid-Level (3-5 yrs),Alteryx,54,365,14.79
+Mid-Level (3-5 yrs),Looker,0,365,0.0
+Mid-Level (3-5 yrs),Git,0,365,0.0
+Mid-Level (3-5 yrs),ETL,365,365,100.0
+Mid-Level (3-5 yrs),Statistics,122,365,33.42
+Mid-Level (3-5 yrs),Machine Learning,58,365,15.89
+Senior-Level (5+ yrs),SQL,389,389,100.0
+Senior-Level (5+ yrs),Power BI,182,389,46.79
+Senior-Level (5+ yrs),Tableau,143,389,36.76
+Senior-Level (5+ yrs),Excel,128,389,32.9
+Senior-Level (5+ yrs),Python,203,389,52.19
+Senior-Level (5+ yrs),R,64,389,16.45
+Senior-Level (5+ yrs),AWS,57,389,14.65
+Senior-Level (5+ yrs),Azure,58,389,14.91
+Senior-Level (5+ yrs),GCP,0,389,0.0
+Senior-Level (5+ yrs),Snowflake,57,389,14.65
+Senior-Level (5+ yrs),Alteryx,58,389,14.91
+Senior-Level (5+ yrs),Looker,0,389,0.0
+Senior-Level (5+ yrs),Git,0,389,0.0
+Senior-Level (5+ yrs),ETL,389,389,100.0
+Senior-Level (5+ yrs),Statistics,125,389,32.13
+Senior-Level (5+ yrs),Machine Learning,64,389,16.45

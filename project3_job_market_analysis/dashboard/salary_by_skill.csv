@@ -1,0 +1,14 @@
+Skill,Disclosed_Salary_Sample_Size,Avg_Salary_Lakhs,Median_Salary_Lakhs,Salary_Premium_Pct
+AWS,60,12.07,10.72,7.62
+Snowflake,60,12.07,10.72,7.62
+Azure,54,11.75,10.32,4.15
+Alteryx,54,11.75,10.32,4.15
+Python,192,11.6,10.45,4.56
+Tableau,149,11.48,10.06,1.94
+Power BI,176,11.47,10.02,1.95
+ETL,384,11.35,10.01,
+SQL,384,11.35,10.01,
+Statistics,135,10.85,9.89,-6.58
+Excel,138,10.84,9.66,-6.83
+R,59,10.66,9.94,-7.11
+Machine Learning,59,10.66,9.94,-7.11

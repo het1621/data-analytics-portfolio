@@ -1,0 +1,113 @@
+City,Skill,Postings_Count,Total_City_Postings,Frequency_Pct
+Pune,SQL,170,170,100.0
+Pune,Power BI,83,170,48.82
+Pune,Tableau,61,170,35.88
+Pune,Excel,54,170,31.76
+Pune,Python,90,170,52.94
+Pune,R,26,170,15.29
+Pune,AWS,26,170,15.29
+Pune,Azure,26,170,15.29
+Pune,GCP,0,170,0.0
+Pune,Snowflake,26,170,15.29
+Pune,Alteryx,26,170,15.29
+Pune,Looker,0,170,0.0
+Pune,Git,0,170,0.0
+Pune,ETL,170,170,100.0
+Pune,Statistics,49,170,28.82
+Pune,Machine Learning,26,170,15.29
+Hyderabad,SQL,166,166,100.0
+Hyderabad,Power BI,74,166,44.58
+Hyderabad,Tableau,64,166,38.55
+Hyderabad,Excel,62,166,37.35
+Hyderabad,Python,78,166,46.99
+Hyderabad,R,28,166,16.87
+Hyderabad,AWS,24,166,14.46
+Hyderabad,Azure,26,166,15.66
+Hyderabad,GCP,0,166,0.0
+Hyderabad,Snowflake,24,166,14.46
+Hyderabad,Alteryx,26,166,15.66
+Hyderabad,Looker,0,166,0.0
+Hyderabad,Git,0,166,0.0
+Hyderabad,ETL,166,166,100.0
+Hyderabad,Statistics,66,166,39.76
+Hyderabad,Machine Learning,28,166,16.87
+Ahmedabad,SQL,163,163,100.0
+Ahmedabad,Power BI,74,163,45.4
+Ahmedabad,Tableau,68,163,41.72
+Ahmedabad,Excel,65,163,39.88
+Ahmedabad,Python,81,163,49.69
+Ahmedabad,R,21,163,12.88
+Ahmedabad,AWS,24,163,14.72
+Ahmedabad,Azure,17,163,10.43
+Ahmedabad,GCP,0,163,0.0
+Ahmedabad,Snowflake,24,163,14.72
+Ahmedabad,Alteryx,17,163,10.43
+Ahmedabad,Looker,0,163,0.0
+Ahmedabad,Git,0,163,0.0
+Ahmedabad,ETL,163,163,100.0
+Ahmedabad,Statistics,53,163,32.52
+Ahmedabad,Machine Learning,21,163,12.88
+Bangalore,SQL,152,152,100.0
+Bangalore,Power BI,70,152,46.05
+Bangalore,Tableau,54,152,35.53
+Bangalore,Excel,53,152,34.87
+Bangalore,Python,73,152,48.03
+Bangalore,R,28,152,18.42
+Bangalore,AWS,18,152,11.84
+Bangalore,Azure,26,152,17.11
+Bangalore,GCP,0,152,0.0
+Bangalore,Snowflake,18,152,11.84
+Bangalore,Alteryx,26,152,17.11
+Bangalore,Looker,0,152,0.0
+Bangalore,Git,0,152,0.0
+Bangalore,ETL,152,152,100.0
+Bangalore,Statistics,55,152,36.18
+Bangalore,Machine Learning,28,152,18.42
+Chennai,SQL,169,169,100.0
+Chennai,Power BI,86,169,50.89
+Chennai,Tableau,55,169,32.54
+Chennai,Excel,50,169,29.59
+Chennai,Python,85,169,50.3
+Chennai,R,28,169,16.57
+Chennai,AWS,27,169,15.98
+Chennai,Azure,34,169,20.12
+Chennai,GCP,0,169,0.0
+Chennai,Snowflake,27,169,15.98
+Chennai,Alteryx,34,169,20.12
+Chennai,Looker,0,169,0.0
+Chennai,Git,0,169,0.0
+Chennai,ETL,169,169,100.0
+Chennai,Statistics,53,169,31.36
+Chennai,Machine Learning,28,169,16.57
+Mumbai,SQL,161,161,100.0
+Mumbai,Power BI,71,161,44.1
+Mumbai,Tableau,62,161,38.51
+Mumbai,Excel,55,161,34.16
+Mumbai,Python,88,161,54.66
+Mumbai,R,28,161,17.39
+Mumbai,AWS,23,161,14.29
+Mumbai,Azure,18,161,11.18
+Mumbai,GCP,0,161,0.0
+Mumbai,Snowflake,23,161,14.29
+Mumbai,Alteryx,18,161,11.18
+Mumbai,Looker,0,161,0.0
+Mumbai,Git,0,161,0.0
+Mumbai,ETL,161,161,100.0
+Mumbai,Statistics,53,161,32.92
+Mumbai,Machine Learning,28,161,17.39
+Delhi,SQL,167,167,100.0
+Delhi,Power BI,76,167,45.51
+Delhi,Tableau,63,167,37.72
+Delhi,Excel,55,167,32.93
+Delhi,Python,86,167,51.5
+Delhi,R,28,167,16.77
+Delhi,AWS,26,167,15.57
+Delhi,Azure,26,167,15.57
+Delhi,GCP,0,167,0.0
+Delhi,Snowflake,26,167,15.57
+Delhi,Alteryx,26,167,15.57
+Delhi,Looker,0,167,0.0
+Delhi,Git,0,167,0.0
+Delhi,ETL,167,167,100.0
+Delhi,Statistics,59,167,35.33
+Delhi,Machine Learning,28,167,16.77

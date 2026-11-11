@@ -1,0 +1,121 @@
+Skill_1,Skill_2,Pair,Co_Occurrence_Count,Co_Occurrence_Pct
+SQL,ETL,SQL + ETL,1148,100.0
+SQL,Python,SQL + Python,581,50.61
+Python,ETL,Python + ETL,581,50.61
+SQL,Power BI,SQL + Power BI,534,46.52
+Power BI,ETL,Power BI + ETL,534,46.52
+Tableau,ETL,Tableau + ETL,427,37.2
+SQL,Tableau,SQL + Tableau,427,37.2
+SQL,Excel,SQL + Excel,394,34.32
+Excel,ETL,Excel + ETL,394,34.32
+SQL,Statistics,SQL + Statistics,388,33.8
+ETL,Statistics,ETL + Statistics,388,33.8
+Tableau,Python,Tableau + Python,226,19.69
+Tableau,Excel,Tableau + Excel,201,17.51
+Tableau,Statistics,Tableau + Statistics,201,17.51
+Excel,Statistics,Excel + Statistics,201,17.51
+Power BI,Excel,Power BI + Excel,193,16.81
+Python,R,Python + R,187,16.29
+ETL,Machine Learning,ETL + Machine Learning,187,16.29
+R,Machine Learning,R + Machine Learning,187,16.29
+R,Statistics,R + Statistics,187,16.29
+Python,Statistics,Python + Statistics,187,16.29
+Python,Machine Learning,Python + Machine Learning,187,16.29
+SQL,Machine Learning,SQL + Machine Learning,187,16.29
+SQL,R,SQL + R,187,16.29
+R,ETL,R + ETL,187,16.29
+Statistics,Machine Learning,Statistics + Machine Learning,187,16.29
+SQL,Azure,SQL + Azure,173,15.07
+Power BI,Azure,Power BI + Azure,173,15.07
+Alteryx,ETL,Alteryx + ETL,173,15.07
+Azure,Alteryx,Azure + Alteryx,173,15.07
+Azure,ETL,Azure + ETL,173,15.07
+Power BI,Alteryx,Power BI + Alteryx,173,15.07
+SQL,Alteryx,SQL + Alteryx,173,15.07
+Power BI,Python,Power BI + Python,168,14.63
+Power BI,AWS,Power BI + AWS,168,14.63
+AWS,Snowflake,AWS + Snowflake,168,14.63
+Python,AWS,Python + AWS,168,14.63
+SQL,AWS,SQL + AWS,168,14.63
+Power BI,Snowflake,Power BI + Snowflake,168,14.63
+SQL,Snowflake,SQL + Snowflake,168,14.63
+Python,Snowflake,Python + Snowflake,168,14.63
+Snowflake,ETL,Snowflake + ETL,168,14.63
+AWS,ETL,AWS + ETL,168,14.63
+Power BI,R,Power BI + R,0,0.0
+SQL,Looker,SQL + Looker,0,0.0
+SQL,GCP,SQL + GCP,0,0.0
+SQL,Git,SQL + Git,0,0.0
+Power BI,Tableau,Power BI + Tableau,0,0.0
+Power BI,GCP,Power BI + GCP,0,0.0
+Tableau,R,Tableau + R,0,0.0
+Tableau,GCP,Tableau + GCP,0,0.0
+Tableau,AWS,Tableau + AWS,0,0.0
+Power BI,Statistics,Power BI + Statistics,0,0.0
+Power BI,Git,Power BI + Git,0,0.0
+Power BI,Machine Learning,Power BI + Machine Learning,0,0.0
+Power BI,Looker,Power BI + Looker,0,0.0
+Excel,Machine Learning,Excel + Machine Learning,0,0.0
+Excel,Alteryx,Excel + Alteryx,0,0.0
+Excel,Looker,Excel + Looker,0,0.0
+Excel,Git,Excel + Git,0,0.0
+Excel,AWS,Excel + AWS,0,0.0
+Excel,Azure,Excel + Azure,0,0.0
+Excel,GCP,Excel + GCP,0,0.0
+Excel,Snowflake,Excel + Snowflake,0,0.0
+Excel,R,Excel + R,0,0.0
+Excel,Python,Excel + Python,0,0.0
+Tableau,Machine Learning,Tableau + Machine Learning,0,0.0
+Tableau,Azure,Tableau + Azure,0,0.0
+Tableau,Snowflake,Tableau + Snowflake,0,0.0
+Tableau,Alteryx,Tableau + Alteryx,0,0.0
+Tableau,Looker,Tableau + Looker,0,0.0
+Tableau,Git,Tableau + Git,0,0.0
+R,Git,R + Git,0,0.0
+R,Looker,R + Looker,0,0.0
+R,Alteryx,R + Alteryx,0,0.0
+R,Snowflake,R + Snowflake,0,0.0
+R,GCP,R + GCP,0,0.0
+R,Azure,R + Azure,0,0.0
+AWS,Azure,AWS + Azure,0,0.0
+AWS,GCP,AWS + GCP,0,0.0
+AWS,Looker,AWS + Looker,0,0.0
+AWS,Alteryx,AWS + Alteryx,0,0.0
+Python,Looker,Python + Looker,0,0.0
+R,AWS,R + AWS,0,0.0
+Python,Alteryx,Python + Alteryx,0,0.0
+Python,GCP,Python + GCP,0,0.0
+Python,Git,Python + Git,0,0.0
+Python,Azure,Python + Azure,0,0.0
+Azure,Looker,Azure + Looker,0,0.0
+Azure,Snowflake,Azure + Snowflake,0,0.0
+Azure,GCP,Azure + GCP,0,0.0
+AWS,Machine Learning,AWS + Machine Learning,0,0.0
+AWS,Git,AWS + Git,0,0.0
+AWS,Statistics,AWS + Statistics,0,0.0
+Azure,Statistics,Azure + Statistics,0,0.0
+Azure,Git,Azure + Git,0,0.0
+GCP,Git,GCP + Git,0,0.0
+GCP,ETL,GCP + ETL,0,0.0
+GCP,Machine Learning,GCP + Machine Learning,0,0.0
+GCP,Statistics,GCP + Statistics,0,0.0
+GCP,Snowflake,GCP + Snowflake,0,0.0
+GCP,Alteryx,GCP + Alteryx,0,0.0
+GCP,Looker,GCP + Looker,0,0.0
+Azure,Machine Learning,Azure + Machine Learning,0,0.0
+Snowflake,Statistics,Snowflake + Statistics,0,0.0
+Snowflake,Git,Snowflake + Git,0,0.0
+Snowflake,Looker,Snowflake + Looker,0,0.0
+Snowflake,Alteryx,Snowflake + Alteryx,0,0.0
+Alteryx,Statistics,Alteryx + Statistics,0,0.0
+Snowflake,Machine Learning,Snowflake + Machine Learning,0,0.0
+Alteryx,Looker,Alteryx + Looker,0,0.0
+Alteryx,Git,Alteryx + Git,0,0.0
+Looker,ETL,Looker + ETL,0,0.0
+Looker,Git,Looker + Git,0,0.0
+Alteryx,Machine Learning,Alteryx + Machine Learning,0,0.0
+Looker,Statistics,Looker + Statistics,0,0.0
+Git,Statistics,Git + Statistics,0,0.0
+Git,ETL,Git + ETL,0,0.0
+Looker,Machine Learning,Looker + Machine Learning,0,0.0
+Git,Machine Learning,Git + Machine Learning,0,0.0
