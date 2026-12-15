@@ -189,3 +189,4 @@ VAR PrevYearFatalities = CALCULATE([Total Fatalities], DATEADD(Dim_Year[Date], -
 RETURN
     DIVIDE([Total Fatalities] - PrevYearFatalities, PrevYearFatalities, 0)
 ```
+

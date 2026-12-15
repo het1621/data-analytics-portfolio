@@ -179,3 +179,4 @@ print(f"Max Orders by Single Person      : {max_orders}")
 print("-> EMPIRICAL PROOF CONFIRMED: Only ~3% of Olist customers repurchase.")
 
 conn.close()
+

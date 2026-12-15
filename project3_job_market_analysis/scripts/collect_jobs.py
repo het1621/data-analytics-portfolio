@@ -234,3 +234,4 @@ with open(RAW_OUTPUT_FILE, 'w', encoding='utf-8') as f:
     json.dump(payload, f, indent=2, ensure_ascii=False)
 
 print(f"Data collection complete! File size: {os.path.getsize(RAW_OUTPUT_FILE) / (1024*1024):.2f} MB")
+

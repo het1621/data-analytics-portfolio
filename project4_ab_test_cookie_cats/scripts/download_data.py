@@ -57,3 +57,4 @@ for f in extracted_files:
     print(f" - {f} ({os.path.getsize(os.path.join(DATA_DIR, f)):,} bytes)")
 
 print("Cookie Cats dataset is ready in /data!")
+

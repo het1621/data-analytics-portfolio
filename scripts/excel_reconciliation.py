@@ -272,3 +272,4 @@ print(f"Saving formatted Excel workbook to: {EXCEL_PATH}")
 wb.save(EXCEL_PATH)
 conn.close()
 print("Excel reconciliation sheet successfully generated and formatted!")
+

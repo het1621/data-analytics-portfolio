@@ -1,3 +1,16 @@
+# Het Patel — Data Analytics Portfolio (SQL, Power BI, Excel, Python)
+
+> **4 End-to-End Business & Data Analytics Projects** | [Resume (PDF)](./resume/Het_Patel_Resume.pdf) | [GitHub Profile](https://github.com/het1621)
+
+| # | Project | Core Stack | Key Finding / Outcome | Documentation |
+|---|---|---|---|---|
+| **1** | **Olist E-Commerce Logistics & Revenue Analysis** | SQL (SQLite), Power BI (DAX/M), Excel, Python | Fixed a **+4.54% (R$617k)** payment join trap across 99k+ orders; proved late deliveries cut review scores by **1.72 stars** (4.29 to 2.57) with 0-variance SQL-to-BI Excel audit. | [Project 1 Docs](./docs/README.md) &bull; [DAX & M Guide](./dashboard/dax_and_power_query.md) |
+| **2** | **India Road Safety & Fatality Severity (MoRTH 2018–2022)** | Python, Pandas, Advanced Excel (`XLOOKUP`, `LET`), Power Query | Normalized 36 states/UTs; uncovered an **8x lethality gap** (Kerala 9.8% vs. Bihar 82.4%) and modeled a **₹1,000 Cr** intervention saving **4,112 lives/year**. | [Project 2 Docs](./project2_road_accidents_india/README.md) &bull; [Power Query Guide](./project2_road_accidents_india/dashboard/power_query_steps.md) |
+| **3** | **Indian Analytics Job Market & Skill Extraction** | Python, Pandas, Regex NLP, Power BI (M:N DAX) | Built an Adzuna API & regex skill-extraction pipeline mapping 16 tool-alias groups across 7 metros with an M:N bridge-table DAX model. | [Project 3 Docs](./project3_job_market_analysis/README.md) &bull; [DAX & M Guide](./project3_job_market_analysis/dashboard/dax_and_m_code.md) |
+| **4** | **Mobile Game A/B Test Analysis — Cookie Cats** | Python, SciPy, Statsmodels, Bootstrap | Audited 90k+ players (SRM `p=0.0086`, outlier filter); proved moving gate to Level 40 cut 7-day retention by **0.82% pts** (`p=0.0016 < 0.025` Bonferroni), rejecting rollout. | [Project 4 Memo](./project4_ab_test_cookie_cats/README.md) |
+
+---
+
 # Project 1: Olist E-Commerce Logistics & Customer Satisfaction Analysis
 ### Autonomous Data Engineering, Advanced SQL, Star Schema & Power BI Audit
 
@@ -181,3 +194,4 @@ python scripts/run_sql_analysis.py
 # 4. Generate formatted Excel reconciliation sheet
 python scripts/excel_reconciliation.py
 ```
+

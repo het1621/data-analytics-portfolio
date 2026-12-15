@@ -182,3 +182,4 @@ python project4_ab_test_cookie_cats/scripts/download_data.py
 # 2. Execute full statistical pipeline (SRM, Z-test, Bootstrap, Power Analysis)
 python project4_ab_test_cookie_cats/scripts/run_ab_analysis.py
 ```
+

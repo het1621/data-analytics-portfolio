@@ -368,3 +368,4 @@ RETURN
   - X-Axis: `[Total Revenue]` (Log scale)
   - Y-Axis: `[Late Delivery Rate %]`
   - Quadrant 1 (Top Right): High Revenue, High Late % = **Critical Business Threat**.
+

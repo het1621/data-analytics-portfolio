@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Het Patel - Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 14mm 11mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: #1f2937;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #ffffff;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .contact-line {
+      font-size: 8.8pt;
+      color: #4b5563;
+    }
+
+    .contact-line a {
+      color: #374151;
+      border-bottom: 0.6px solid #9ca3af;
+    }
+
+    .sep {
+      margin: 0 5px;
+      color: #9ca3af;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #111827;
+      border-bottom: 1.2px solid #1f2937;
+      padding-bottom: 2px;
+      margin-top: 9px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      margin-bottom: 4px;
+    }
+
+    /* Competencies */
+    .comp-list {
+      list-style: none;
+      margin-bottom: 2px;
+    }
+
+    .comp-list li {
+      margin-bottom: 2px;
+    }
+
+    .comp-label {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Items (Certs, Projects, Edu) */
+    .entry {
+      margin-bottom: 6px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .entry-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 9.4pt;
+      color: #111827;
+    }
+
+    .entry-title a {
+      color: #111827;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #374151;
+      background-color: #f3f4f6;
+      border: 0.6px solid #e5e7eb;
+      border-radius: 3px;
+      padding: 0.5px 5px;
+    }
+
+    .repo-link {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #1d4ed8;
+      border-bottom: 0.5px solid #93c5fd;
+      margin-left: 2px;
+    }
+
+    .entry-date {
+      font-size: 8.6pt;
+      color: #4b5563;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .sub-line {
+      font-size: 9pt;
+      color: #374151;
+    }
+
+    ul.bullets {
+      margin-left: 15px;
+      margin-top: 1px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.5px;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      color: #9ca3af;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>HET PATEL</h1>
+    <div class="contact-line">
+      Ahmedabad, India
+      <span class="sep">&bull;</span>
+      +91 9313269147
+      <span class="sep">&bull;</span>
+      <a href="mailto:het98191@gmail.com">het98191@gmail.com</a>
+      <span class="sep">&bull;</span>
+      <a href="https://github.com/het1621">github.com/het1621</a>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL SUMMARY -->
+  <h2>Professional Summary</h2>
+  <p>
+    Final-year B.E. Information Technology student (8th Semester) pursuing hands-on Data Analytics training at Adani Skill Development Center (Feb 2026 &ndash; Present).
+    Builds end-to-end analytics pipelines using <strong>SQL, Excel, Power BI, and Python</strong> alongside AI assistants (Claude, ChatGPT, GitHub Copilot) to clean messy datasets, resolve relational join traps, run statistical A/B tests, and reconcile BI metrics.
+    Strong problem-solving mindset focused on turning raw operational data into clear business decisions.
+  </p>
+
+  <!-- CORE COMPETENCIES -->
+  <h2>Core Competencies</h2>
+  <ul class="comp-list">
+    <li><span class="comp-label">Data Visualization &amp; BI:</span> Power BI (Star Schema, DAX, Power Query / M), Tableau, Excel (PivotTables, XLOOKUP, LET, Dynamic Arrays)</li>
+    <li><span class="comp-label">Querying &amp; Programming:</span> SQL (SQLite, CTEs, Window Functions, Cohort Analysis), Python (Pandas, SciPy, Statsmodels, OpenPyXL)</li>
+    <li><span class="comp-label">Analytics &amp; Experimentation:</span> Data cleaning, KPI reconciliation, A/B testing (Z-tests, SRM, Bootstrap, Power Analysis), stakeholder memos</li>
+    <li><span class="comp-label">AI &amp; Developer Tools:</span> Git/GitHub, Claude, ChatGPT, GitHub Copilot, Cursor, OpenAI API, prompt-driven workflow automation</li>
+  </ul>
+
+  <!-- CERTIFICATIONS -->
+  <h2>Certifications</h2>
+  <div class="entry">
+    <div class="entry-header">
+      <div class="entry-title-group">
+        <span class="entry-title">Data Analytics Program | Adani Skill Development Center</span>
+      </div>
+      <span class="entry-date">Feb 2026 &ndash; Present</span>
+    </div>
+    <ul class="bullets">
+      <li>Skills learned: Excel (PivotTables, VLOOKUP, Power Query), SQL fundamentals, Power BI dashboarding, data cleaning &amp; visualization.</li>
+    </ul>
+  </div>
+
+  <!-- PERSONAL PROJECTS -->
+  <h2>Personal Projects</h2>
+
+  <div class="entry">
+    <div class="entry-header">
+      <div class="entry-title-group">
+        <span class="entry-title"><a href="https://github.com/het1621/data-analytics-portfolio">Olist E-Commerce Logistics &amp; Revenue Analysis</a></span>
+        <span class="pill">SQL</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">Excel</span>
+        <span class="pill">Python</span>
+        <a class="repo-link" href="https://github.com/het1621/data-analytics-portfolio">GitHub &nearr;</a>
+      </div>
+      <span class="entry-date">Nov 2026</span>
+    </div>
+    <ul class="bullets">
+      <li>Engineered a single-grain SQLite order fact table across 99k+ orders (R$13.59M GMV), resolving a multi-payment Cartesian join trap that inflated revenue by +4.54% (R$617k).</li>
+      <li>Quantified a 1.72-star rating drop on late deliveries (4.29 vs. 2.57), documented Power BI star-schema M/DAX measures, and built an automated <code>openpyxl</code> audit reconciling SQL vs. BI totals with zero variance.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <div class="entry-title-group">
+        <span class="entry-title"><a href="https://github.com/het1621/data-analytics-portfolio/tree/master/project2_road_accidents_india">India Road Safety &amp; Fatality Severity Analysis (MoRTH)</a></span>
+        <span class="pill">Python</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">Excel</span>
+        <span class="pill">Power Query</span>
+        <a class="repo-link" href="https://github.com/het1621/data-analytics-portfolio/tree/master/project2_road_accidents_india">GitHub &nearr;</a>
+      </div>
+      <span class="entry-date">Nov 2026</span>
+    </div>
+    <ul class="bullets">
+      <li>Cleaned and normalized 5 years (2018&ndash;2022) of state-wise MoRTH accident and Census population data across 36 states/UTs, resolving Telangana split and union territory merger anomalies.</li>
+      <li>Uncovered an 8x reporting vs. lethality gap (Kerala 9.8% vs. Bihar 82.4% severity) and modeled a &#8377;1,000 Cr intervention in Excel (<code>XLOOKUP</code>, <code>LET</code>) saving 4,112 lives/year at &#8377;24.3L per life.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <div class="entry-title-group">
+        <span class="entry-title"><a href="https://github.com/het1621/data-analytics-portfolio/tree/master/project4_ab_test_cookie_cats">Mobile Game A/B Test Analysis &mdash; Cookie Cats</a></span>
+        <span class="pill">Python</span>
+        <span class="pill">SciPy</span>
+        <span class="pill">Statsmodels</span>
+        <a class="repo-link" href="https://github.com/het1621/data-analytics-portfolio/tree/master/project4_ab_test_cookie_cats">GitHub &nearr;</a>
+      </div>
+      <span class="entry-date">Nov 2026</span>
+    </div>
+    <ul class="bullets">
+      <li>Audited 90k+ player records with a Chi-Square SRM test (<code>p = 0.0086</code>) and outlier removal; proved via two-proportion z-test and 10k-resample bootstrap that moving the gate to Level 40 cut 7-day retention by 0.82% pts (<code>p = 0.0016 &lt; 0.025</code> Bonferroni).</li>
+      <li>Delivered an executive decision memo rejecting the rollout at 81.7% statistical power while documenting telemetry, short-window, and missing-revenue constraints.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <div class="entry-title-group">
+        <span class="entry-title"><a href="https://github.com/het1621/data-analytics-portfolio/tree/master/project3_job_market_analysis">Indian Analytics Job Market &amp; Skill Extraction Pipeline</a></span>
+        <span class="pill">Python</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">DAX</span>
+        <a class="repo-link" href="https://github.com/het1621/data-analytics-portfolio/tree/master/project3_job_market_analysis">GitHub &nearr;</a>
+      </div>
+      <span class="entry-date">Nov 2026</span>
+    </div>
+    <ul class="bullets">
+      <li>Built an Adzuna API ingestion, repost-deduplication, and boundary-regex skill-extraction engine mapping 16 tool-alias groups across 7 Indian tech hubs.</li>
+      <li>Designed a Power BI <em>M:N</em> bridge-table star schema and DAX co-occurrence measures (<code>INTERSECT</code>) to analyze role stacks, experience tiers, and salary disclosure patterns.</li>
+    </ul>
+  </div>
+
+  <!-- EDUCATION -->
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-header">
+      <div class="entry-title-group">
+        <span class="entry-title">Sal College of Engineering &mdash; Gujarat Technological University (GTU)</span>
+      </div>
+      <span class="entry-date">Expected 2027</span>
+    </div>
+    <div class="sub-line">B.E., Information Technology &ndash; 8th Semester &bull; Ahmedabad, India</div>
+  </div>
+
+  <div class="footer">
+    <span>Het Patel &mdash; Resume</span>
+    <span>Page 1 of 1</span>
+  </div>
+
+</body>
+</html>

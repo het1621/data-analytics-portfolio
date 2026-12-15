@@ -142,3 +142,4 @@ LEFT JOIN raw_customers c ON o.customer_id = c.customer_id
 LEFT JOIN v_order_items_agg i ON o.order_id = i.order_id
 LEFT JOIN v_order_payments_agg p ON o.order_id = p.order_id
 LEFT JOIN v_order_reviews_deduped r ON o.order_id = r.order_id;
+

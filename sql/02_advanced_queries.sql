@@ -166,3 +166,4 @@ SELECT
 FROM rfm_classified
 GROUP BY customer_segment
 ORDER BY total_segment_revenue DESC;
+

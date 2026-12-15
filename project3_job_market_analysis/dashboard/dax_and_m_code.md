@@ -291,3 +291,4 @@ RETURN
   - Y-Axis: `[Avg Stated Salary (Lakhs)]` (Compensation)
   - Bubble Size: `[Skill Postings Count]`
   - Quadrant 1 (Top Right): High Demand + High Pay (AWS, Snowflake, Python).
+

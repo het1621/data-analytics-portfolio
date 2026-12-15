@@ -126,3 +126,4 @@ paradox_states = df_2022[df_2022['State_UT'].isin(['Tamil Nadu', 'Bihar', 'Punja
 print(paradox_states[['State_UT', 'Total_Accidents', 'Persons_Killed', 'Fatality_Severity_Rate', 'Accidents_Per_100k_Pop', 'Fatalities_Per_100k_Pop']].to_string(index=False))
 
 print("\nData cleaning & transformation pipeline successfully completed!")
+

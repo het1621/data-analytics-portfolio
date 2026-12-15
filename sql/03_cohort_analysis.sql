@@ -62,3 +62,4 @@ SELECT
     cohort_period_revenue
 FROM cohort_retention
 ORDER BY cohort_month, month_number;
+
