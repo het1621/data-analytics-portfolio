@@ -17,8 +17,10 @@ os.makedirs(DATA_DIR, exist_ok=True)
 ENV_PATH = os.path.join(ROOT_DIR, '.env')
 load_dotenv(ENV_PATH)
 
-KAGGLE_USERNAME = os.getenv('KAGGLE_USERNAME', 'het1621')
-KAGGLE_KEY = os.getenv('KAGGLE_KEY', '')
+KAGGLE_USERNAME = os.getenv('KAGGLE_USERNAME', '').strip()
+KAGGLE_KEY = os.getenv('KAGGLE_KEY', '').strip()
+if not KAGGLE_USERNAME or not KAGGLE_KEY:
+    raise RuntimeError("Missing KAGGLE_USERNAME or KAGGLE_KEY. Set them in your local .env file.")
 
 DATASET_SLUG = "yufengsui/mobile-games-ab-testing"
 ZIP_PATH = os.path.join(DATA_DIR, 'cookie_cats.zip')

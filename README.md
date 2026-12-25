@@ -4,7 +4,7 @@
 
 | # | Project | Core Stack | Key Finding / Outcome | Documentation |
 |---|---|---|---|---|
-| **1** | **Olist E-Commerce Logistics & Revenue Analysis** | SQL (SQLite), Power BI (DAX/M), Excel, Python | Fixed a **+4.54% (R$617k)** payment join trap across 99k+ orders; proved late deliveries cut review scores by **1.72 stars** (4.29 to 2.57) with 0-variance SQL-to-BI Excel audit. | [Project 1 Docs](./docs/README.md) &bull; [DAX & M Guide](./dashboard/dax_and_power_query.md) |
+| **1** | **Olist E-Commerce Logistics & Revenue Analysis** | SQL (SQLite), Power BI (DAX/M), Excel, Python | Fixed a **+4.54% (R$617k)** payment join trap across 99k+ orders; proved late deliveries cut review scores by **1.72 stars** (4.29 to 2.57) with an Excel SQL baseline & join-trap audit workbook. | [Project 1 Docs](./docs/README.md) &bull; [DAX & M Guide](./dashboard/dax_and_power_query.md) |
 | **2** | **India Road Safety & Fatality Severity (MoRTH 2018–2022)** | Python, Pandas, Advanced Excel (`XLOOKUP`, `LET`), Power Query | Normalized 36 states/UTs; uncovered an **8x lethality gap** (Kerala 9.8% vs. Bihar 82.4%) and modeled a **₹1,000 Cr** intervention saving **4,112 lives/year**. | [Project 2 Docs](./project2_road_accidents_india/README.md) &bull; [Power Query Guide](./project2_road_accidents_india/dashboard/power_query_steps.md) |
 | **3** | **Indian Analytics Job Market & Skill Extraction** | Python, Pandas, Regex NLP, Power BI (M:N DAX) | Built an Adzuna API & regex skill-extraction pipeline mapping 16 tool-alias groups across 7 metros with an M:N bridge-table DAX model. | [Project 3 Docs](./project3_job_market_analysis/README.md) &bull; [DAX & M Guide](./project3_job_market_analysis/dashboard/dax_and_m_code.md) |
 | **4** | **Mobile Game A/B Test Analysis — Cookie Cats** | Python, SciPy, Statsmodels, Bootstrap | Audited 90k+ players (SRM `p=0.0086`, outlier filter); proved moving gate to Level 40 cut 7-day retention by **0.82% pts** (`p=0.0016 < 0.025` Bonferroni), rejecting rollout. | [Project 4 Memo](./project4_ab_test_cookie_cats/README.md) |
@@ -17,14 +17,14 @@
 [![Python](https://img.shields.io/badge/Python-3.14-blue.svg)](https://www.python.org/)
 [![Database](https://img.shields.io/badge/Database-SQLite%203.50-green.svg)](https://www.sqlite.org/)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Star%20Schema%20Ready-yellow.svg)](https://powerbi.microsoft.com/)
-[![Excel Audit](https://img.shields.io/badge/Excel-openpyxl%20Reconciled-darkgreen.svg)](https://openpyxl.readthedocs.io/)
+[![Excel Audit](https://img.shields.io/badge/Excel-openpyxl%20Audit%20Workbook-darkgreen.svg)](https://openpyxl.readthedocs.io/)
 
 ---
 
 ## 1. Executive Summary & Quantified Resume Bullet
 
 ### Quantified Resume Bullet
-> **"Engineered an end-to-end analytical data pipeline for 100k+ e-commerce orders using SQL and Power BI, resolving a multi-payment Cartesian join trap that inflated revenue by R\$617k (+4.5%); demonstrated late deliveries caused a 1.72-star rating drop (4.29 to 2.57) concentrated across 5 states, and built an automated Excel audit model reconciling SQL totals against BI measures with zero variance."**
+> **"Engineered an end-to-end analytical data pipeline for 100k+ e-commerce orders using SQL and Power BI, resolving a multi-payment Cartesian join trap that inflated revenue by R\$617k (+4.5%); demonstrated late deliveries caused a 1.72-star rating drop (4.29 to 2.57) concentrated across 5 states, and built an automated Excel SQL baseline & join-trap audit template with blank Power BI paste-in slots for live parity verification."**
 
 ---
 

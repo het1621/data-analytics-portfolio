@@ -32,6 +32,11 @@ font_bold = Font(name="Calibri", size=11, bold=True)
 font_regular = Font(name="Calibri", size=11)
 font_match = Font(name="Calibri", size=11, bold=True, color=GREEN_TEXT)
 font_alert = Font(name="Calibri", size=11, bold=True, color=RED_TEXT)
+PENDING_FILL = "FFF2CC"
+PENDING_TEXT = "7F6000"
+font_pending = Font(name="Calibri", size=11, bold=True, color=PENDING_TEXT)
+fill_pending = PatternFill(start_color=PENDING_FILL, end_color=PENDING_FILL, fill_type="solid")
+fill_input = PatternFill(start_color="EEF4FA", end_color="EEF4FA", fill_type="solid")
 
 fill_header = PatternFill(start_color=NAVY_HEADER, end_color=NAVY_HEADER, fill_type="solid")
 fill_zebra = PatternFill(start_color=ZEBRA_FILL, end_color=ZEBRA_FILL, fill_type="solid")
@@ -55,9 +60,9 @@ top_double_bottom = Border(
 ws1 = wb.create_sheet(title="Executive_Reconciliation")
 ws1.views.sheetView[0].showGridLines = True
 
-ws1["B2"] = "Olist E-Commerce Analysis: SQL vs Power BI Data Reconciliation"
+ws1["B2"] = "Olist E-Commerce Analysis: SQL Baseline & Join-Trap Audit Template"
 ws1["B2"].font = font_title
-ws1["B3"] = "Audit Validation Sheet | Proving Fact Table Integrity & Join Trap Resolution"
+ws1["B3"] = "Paste exported Power BI values into column D to run a live variance check (no pre-filled fake parity)"
 ws1["B3"].font = font_subtitle
 
 # Query metrics from fact_orders
@@ -85,8 +90,8 @@ cursor.execute("SELECT ROUND(SUM(i.price), 2), COUNT(*) FROM raw_order_items i J
 trap_rev, trap_rows = cursor.fetchone()
 
 headers1 = [
-    "Metric Description", "SQL Fact Engine (Source of Truth)", "Power BI Target Measure", 
-    "Cartesian Join Trap (Unaggregated)", "Variance (SQL vs Target)", "Audit Status"
+    "Metric Description", "SQL Fact Engine (Source of Truth)", "Power BI Measure (Paste Export)",
+    "Cartesian Join Trap (Unaggregated)", "Variance (SQL vs BI)", "Audit Status"
 ]
 
 row_start = 5
@@ -98,39 +103,40 @@ for col_idx, h in enumerate(headers1, start=2):
 ws1.row_dimensions[row_start].height = 28
 
 metrics_data = [
-    ("Total Order Count (All Statuses)", total_orders, total_orders, total_orders, 0, "MATCH", "#,##0"),
-    ("Delivered Orders Count", delivered_orders, delivered_orders, delivered_orders, 0, "MATCH", "#,##0"),
-    ("Merchandise Revenue (BRL)", merch_rev, merch_rev, trap_rev, 0, "MATCH", "R$#,##0.00"),
-    ("Freight Revenue (BRL)", freight_rev, freight_rev, freight_rev, 0, "MATCH", "R$#,##0.00"),
-    ("Total Gross Order Value (BRL)", total_order_val, total_order_val, trap_rev + freight_rev, 0, "MATCH", "R$#,##0.00"),
-    ("Total Customer Payments (BRL)", total_payment_val, total_payment_val, total_payment_val, 0, "MATCH", "R$#,##0.00"),
-    ("Unique Customers (Human Individuals)", unique_customers, unique_customers, unique_customers, 0, "MATCH", "#,##0"),
-    ("On-Time Deliveries Count", ontime_count, ontime_count, ontime_count, 0, "MATCH", "#,##0"),
-    ("Late Deliveries Count", late_count, late_count, late_count, 0, "MATCH", "#,##0"),
-    ("Late Delivery Rate (%)", late_count / delivered_orders, late_count / delivered_orders, late_count / delivered_orders, 0, "MATCH", "0.00%"),
-    ("Average Review Score (Overall)", overall_review, overall_review, overall_review, 0, "MATCH", "0.00"),
-    ("Average Review Score (On-Time)", ontime_review, ontime_review, ontime_review, 0, "MATCH", "0.00"),
-    ("Average Review Score (Late Deliveries)", late_review, late_review, late_review, 0, "MATCH", "0.00"),
-    ("Satisfaction Gap (On-Time minus Late)", ontime_review - late_review, ontime_review - late_review, ontime_review - late_review, 0, "MATCH", "0.00")
+    ("Total Order Count (All Statuses)", total_orders, None, total_orders, "#,##0"),
+    ("Delivered Orders Count", delivered_orders, None, delivered_orders, "#,##0"),
+    ("Merchandise Revenue (BRL)", merch_rev, None, trap_rev, "R$#,##0.00"),
+    ("Freight Revenue (BRL)", freight_rev, None, freight_rev, "R$#,##0.00"),
+    ("Total Gross Order Value (BRL)", total_order_val, None, trap_rev + freight_rev, "R$#,##0.00"),
+    ("Total Customer Payments (BRL)", total_payment_val, None, total_payment_val, "R$#,##0.00"),
+    ("Unique Customers (Human Individuals)", unique_customers, None, unique_customers, "#,##0"),
+    ("On-Time Deliveries Count", ontime_count, None, ontime_count, "#,##0"),
+    ("Late Deliveries Count", late_count, None, late_count, "#,##0"),
+    ("Late Delivery Rate (%)", late_count / delivered_orders, None, late_count / delivered_orders, "0.00%"),
+    ("Average Review Score (Overall)", overall_review, None, overall_review, "0.00"),
+    ("Average Review Score (On-Time)", ontime_review, None, ontime_review, "0.00"),
+    ("Average Review Score (Late Deliveries)", late_review, None, late_review, "0.00"),
+    ("Satisfaction Gap (On-Time minus Late)", ontime_review - late_review, None, ontime_review - late_review, "0.00")
 ]
 
 for idx, item in enumerate(metrics_data, start=row_start + 1):
-    desc, sql_val, pbi_val, trap_val, var, status, fmt = item
-    
+    desc, sql_val, pbi_val, trap_val, fmt = item
+
     c_desc = ws1.cell(row=idx, column=2, value=desc)
     c_sql = ws1.cell(row=idx, column=3, value=sql_val)
     c_pbi = ws1.cell(row=idx, column=4, value=pbi_val)
     c_trap = ws1.cell(row=idx, column=5, value=trap_val)
-    c_var = ws1.cell(row=idx, column=6, value=f"=C{idx}-D{idx}")
-    c_stat = ws1.cell(row=idx, column=7, value=status)
-    
+    c_var = ws1.cell(row=idx, column=6, value=f'=IF(D{idx}="","",C{idx}-D{idx})')
+    c_stat = ws1.cell(row=idx, column=7, value=f'=IF(D{idx}="","PENDING",IF(ABS(ROUND(C{idx}-D{idx},2))<=0.01,"MATCH","MISMATCH"))')
+
     c_desc.font = font_bold if "Revenue" in desc or "Gap" in desc else font_regular
     c_sql.font = font_regular
     c_pbi.font = font_regular
+    c_pbi.fill = fill_input
     c_trap.font = font_regular
     c_var.font = font_regular
-    c_stat.font = font_match
-    c_stat.fill = fill_match
+    c_stat.font = font_pending
+    c_stat.fill = fill_pending
     
     c_sql.number_format = fmt
     c_pbi.number_format = fmt
@@ -146,7 +152,6 @@ for idx, item in enumerate(metrics_data, start=row_start + 1):
     if idx % 2 == 1:
         c_desc.fill = fill_zebra
         c_sql.fill = fill_zebra
-        c_pbi.fill = fill_zebra
         c_trap.fill = fill_zebra
         c_var.fill = fill_zebra
         
@@ -169,7 +174,7 @@ ws2.views.sheetView[0].showGridLines = True
 
 ws2["B2"] = "Monthly Performance & MoM Growth Audit (2017-01 to 2018-08)"
 ws2["B2"].font = font_title
-ws2["B3"] = "Reconciling SQL Window Function LAG() against Power BI DATEADD Time Intelligence"
+ws2["B3"] = "SQL Window Function LAG() monthly baseline — ready to compare against Power BI DATEADD"
 ws2["B3"].font = font_subtitle
 
 headers2 = [

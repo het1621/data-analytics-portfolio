@@ -4,14 +4,14 @@
 [![Python](https://img.shields.io/badge/Python-3.14-blue.svg)](https://www.python.org/)
 [![Database](https://img.shields.io/badge/Database-SQLite%203.50-green.svg)](https://www.sqlite.org/)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Star%20Schema%20Ready-yellow.svg)](https://powerbi.microsoft.com/)
-[![Excel Audit](https://img.shields.io/badge/Excel-openpyxl%20Reconciled-darkgreen.svg)](https://openpyxl.readthedocs.io/)
+[![Excel Audit](https://img.shields.io/badge/Excel-openpyxl%20Audit%20Workbook-darkgreen.svg)](https://openpyxl.readthedocs.io/)
 
 ---
 
 ## 1. Executive Summary & Quantified Resume Bullet
 
 ### Quantified Resume Bullet
-> **"Engineered an end-to-end analytical data pipeline for 100k+ e-commerce orders using SQL and Power BI, resolving a multi-payment Cartesian join trap that inflated revenue by R\$617k (+4.5%); demonstrated late deliveries caused a 1.72-star rating drop (4.29 to 2.57) concentrated across 5 states, and built an automated Excel audit model reconciling SQL totals against BI measures with zero variance."**
+> **"Engineered an end-to-end analytical data pipeline for 100k+ e-commerce orders using SQL and Power BI, resolving a multi-payment Cartesian join trap that inflated revenue by R\$617k (+4.5%); demonstrated late deliveries caused a 1.72-star rating drop (4.29 to 2.57) concentrated across 5 states, and built an automated Excel SQL baseline & join-trap audit template with blank Power BI paste-in slots for live parity verification."**
 
 ---
 

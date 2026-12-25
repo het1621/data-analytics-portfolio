@@ -8,8 +8,10 @@ load_dotenv()
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
 
-KAGGLE_USERNAME = os.getenv('KAGGLE_USERNAME', 'het1621')
-KAGGLE_KEY = os.getenv('KAGGLE_KEY', '')
+KAGGLE_USERNAME = os.getenv('KAGGLE_USERNAME', '').strip()
+KAGGLE_KEY = os.getenv('KAGGLE_KEY', '').strip()
+if not KAGGLE_USERNAME or not KAGGLE_KEY:
+    raise RuntimeError("Missing KAGGLE_USERNAME or KAGGLE_KEY. Set them in your local .env file.")
 
 DATASET_SLUG = "olistbr/brazilian-ecommerce"
 DOWNLOAD_URL = f"https://www.kaggle.com/api/v1/datasets/download/{DATASET_SLUG}"
