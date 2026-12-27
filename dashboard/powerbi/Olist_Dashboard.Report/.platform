@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Olist_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed0fa63c-f239-4c15-8b43-45c1a079e134"
+  }
+}

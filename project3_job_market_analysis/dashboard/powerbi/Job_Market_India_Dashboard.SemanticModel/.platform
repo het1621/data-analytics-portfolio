@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Job_Market_India_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5659ae1a-8dbc-4b3f-a313-59eff3324fd6"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Cookie_Cats_AB_Test_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "96d6ab3d-1512-4f2d-82ad-885d9bd7c86f"
+  }
+}

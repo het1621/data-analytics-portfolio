@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "2ee7838bec10e374d5ee",
+  "position": {
+    "x": 24,
+    "y": 680,
+    "z": 8,
+    "height": 376,
+    "width": 1872,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Pre-Experiment Audit & Critical Limitations",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "18px",
+                      "fontWeight": "normal",
+                      "color": "#141514"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Sample Ratio Mismatch (SRM p = 0.0086): Observed split was 44,700 (49.56%) gate_30 vs 45,489 (50.44%) gate_40 (chi-square = 6.9024). Engineering must audit the hash assignment / telemetry pipeline before future experiments.\n\n2. Extreme Bot Outlier Removed: userid 6390605 (gate_30) logged 49,854 rounds in 14 days (99th pct = 493 rounds) and was filtered out.\n\n3. Short 7-Day Window: No 14/30/60-day retention tracking to evaluate long-term recovery.\n\n4. Missing Revenue Telemetry: Dataset contains zero IAP or ad-revenue metrics \u2014 future tests must log ARPU to rule out monetization upside offsetting the -4.30% retention loss.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13px",
+                      "color": "#334155"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8E6E1'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

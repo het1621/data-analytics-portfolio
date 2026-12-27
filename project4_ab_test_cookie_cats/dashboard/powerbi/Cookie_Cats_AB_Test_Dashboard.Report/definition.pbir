@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Cookie_Cats_AB_Test_Dashboard.SemanticModel"
+    }
+  }
+}

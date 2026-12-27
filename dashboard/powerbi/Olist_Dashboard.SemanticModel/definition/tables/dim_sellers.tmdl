@@ -1,0 +1,32 @@
+table dim_sellers
+	lineageTag: 6e275f42-e019-542c-8f17-57c78ab8434d
+
+	column seller_id
+		dataType: string
+		isKey
+		lineageTag: c94f81d6-81f0-559e-b800-ef5ec1555ce6
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_city
+		dataType: string
+		lineageTag: c7d75dfc-b863-5919-a6d0-6735432effbd
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		lineageTag: 29db7780-dccd-52f5-ac21-7840fd3ed35c
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	partition dim_sellers = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("c:\Users\ratan\OneDrive\Desktop\DA projects\dashboard\clean_star_schema\dim_sellers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"seller_id", type text}, {"seller_city", type text}, {"seller_state", type text}}, "en-US")
+				in
+					#"Changed Type"
+

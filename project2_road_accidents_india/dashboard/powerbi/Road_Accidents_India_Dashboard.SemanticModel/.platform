@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Road_Accidents_India_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "63f65f73-828f-4acb-a546-7503c9a6fdb4"
+  }
+}

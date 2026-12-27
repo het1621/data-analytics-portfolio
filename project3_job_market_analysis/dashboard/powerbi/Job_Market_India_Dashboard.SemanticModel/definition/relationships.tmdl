@@ -1,0 +1,16 @@
+relationship 3b05198f-7479-5616-a6cb-067e484c1f66
+	fromColumn: Fact_Job_Postings.city
+	toColumn: Dim_City.city
+
+relationship 58c61733-190b-58c8-b323-b8842a1ff092
+	fromColumn: Fact_Job_Postings.Experience_Level
+	toColumn: Dim_Experience.Experience_Level
+
+relationship 52a2f448-d14a-592f-847d-c8d2f4ab6fcd
+	crossFilteringBehavior: bothDirections
+	fromColumn: Bridge_Job_Skills.job_id
+	toColumn: Fact_Job_Postings.job_id
+
+relationship fd6d2cb3-b629-5438-abc3-7f3f8f808b07
+	fromColumn: Bridge_Job_Skills.Skill_Name
+	toColumn: Dim_Skill.Skill_Name

@@ -1,0 +1,31 @@
+table Dim_Experience
+	lineageTag: aeec1871-29a0-5733-9896-c5dbae9b7ee6
+
+	column Experience_Level
+		dataType: string
+		isKey
+		sortByColumn: Sort_Order
+		lineageTag: 1b7951c5-0742-5aa6-861e-8724965b242c
+		summarizeBy: none
+		sourceColumn: Experience_Level
+
+	column Sort_Order
+		dataType: int64
+		lineageTag: 419a53aa-97f8-5ac2-8712-67e1128f5025
+		summarizeBy: none
+		sourceColumn: Sort_Order
+
+	partition Dim_Experience = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [Experience_Level = text, Sort_Order = Int64.Type],
+						{
+							{"Entry-Level (0-2 yrs)", 1},
+							{"Mid-Level (3-5 yrs)", 2},
+							{"Senior-Level (5+ yrs)", 3}
+						}
+					)
+				in
+					Source

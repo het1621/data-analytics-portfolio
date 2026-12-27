@@ -1,0 +1,93 @@
+table _Measures
+	lineageTag: 9d068ca3-42c7-52ea-9f9b-5ffd4cc4e60a
+
+	measure 'Total Postings' = DISTINCTCOUNT(Fact_Job_Postings[job_id])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: c0d8ad6f-b4d7-5ca4-bf85-03dcb0f6918e
+
+	measure 'Skill Postings Count' = DISTINCTCOUNT(Bridge_Job_Skills[job_id])
+		formatString: #,0
+		displayFolder: Skills
+		lineageTag: f235eae0-580a-5456-9e91-70b75cdbf3e5
+
+	measure 'Total Skill Tags' = COUNTROWS(Bridge_Job_Skills)
+		formatString: #,0
+		displayFolder: Skills
+		lineageTag: b01c41fe-fecb-552f-9e28-34cb571da274
+
+	measure 'Unique Active Skills' = DISTINCTCOUNT(Dim_Skill[Skill_Name])
+		formatString: #,0
+		displayFolder: Skills
+		lineageTag: baa10ae0-d399-543a-8e21-be35b8694ebf
+
+	measure 'Avg Skills / Job' = AVERAGE(Fact_Job_Postings[Skills_Count])
+		formatString: 0.00
+		displayFolder: Skills
+		lineageTag: cd87b3fa-283b-51dc-b364-36c6d3759299
+
+	measure 'Skill Penetration %' = DIVIDE([Skill Postings Count], CALCULATE([Total Postings], ALL(Dim_Skill)), 0)
+		formatString: 0.0%
+		displayFolder: Skills
+		lineageTag: 37724876-1c69-55d0-a51f-8c67ecefb182
+
+	measure 'Disclosed Postings' = CALCULATE([Total Postings], Fact_Job_Postings[has_salary] = 1)
+		formatString: #,0
+		displayFolder: Salary
+		lineageTag: 17e77e63-912d-5d1b-adc7-a34cda0668f4
+
+	measure 'Salary Disclosure %' = DIVIDE([Disclosed Postings], [Total Postings], 0)
+		formatString: 0.0%
+		displayFolder: Salary
+		lineageTag: 022c1626-02ca-5ec7-a457-f71f8fda901c
+
+	measure 'Mean Salary (Lakhs)' = CALCULATE(AVERAGE(Fact_Job_Postings[salary_lakhs]), Fact_Job_Postings[has_salary] = 1)
+		formatString: "₹"#,0.00" L"
+		displayFolder: Salary
+		lineageTag: 1a330702-89ad-55bd-8148-afdebcfa6b70
+
+	measure 'Median Salary (Lakhs)' = CALCULATE(MEDIAN(Fact_Job_Postings[salary_lakhs]), Fact_Job_Postings[has_salary] = 1)
+		formatString: "₹"#,0.00" L"
+		displayFolder: Salary
+		lineageTag: 5633b88f-f656-555e-b754-430e09e6054b
+
+	measure 'Top Paid Skill Avg (L)' = MAXX(VALUES(Salary_By_Skill[Skill]), AVERAGE(Salary_By_Skill[Avg_Salary_Lakhs]))
+		formatString: "₹"#,0.00" L"
+		displayFolder: Salary
+		lineageTag: 8c8e3255-48e2-53c3-bf5b-8e9b0d627c97
+
+	measure 'Top Paid City Avg (L)' = MAXX(VALUES(Dim_City[city]), [Mean Salary (Lakhs)])
+		formatString: "₹"#,0.00" L"
+		displayFolder: Salary
+		lineageTag: 36ec0a1b-d9f4-5b50-b960-3fd538007b8b
+
+	measure 'Co-Occurrence Count' = ```
+			VAR p = SELECTEDVALUE(Dim_Skill[Skill_Name])
+			VAR s = SELECTEDVALUE(Dim_Secondary_Skill[Secondary_Skill_Name])
+			VAR jp = CALCULATETABLE(VALUES(Bridge_Job_Skills[job_id]), Bridge_Job_Skills[Skill_Name] = p)
+			VAR js = CALCULATETABLE(VALUES(Bridge_Job_Skills[job_id]), ALL(Dim_Skill), Bridge_Job_Skills[Skill_Name] = s)
+			RETURN IF(ISBLANK(p) || ISBLANK(s) || p = s, BLANK(), COUNTROWS(INTERSECT(jp, js)))
+			```
+		formatString: #,0
+		displayFolder: Co-Occurrence
+		lineageTag: 7e7d4267-615c-5b98-a69a-fb290bc78cb4
+
+	measure 'Top Skill Pair Count' = CALCULATE([Total Postings], ALL(Dim_Skill), FILTER(Fact_Job_Postings, CALCULATE(COUNTROWS(Bridge_Job_Skills), Bridge_Job_Skills[Skill_Name] = "SQL") > 0 && CALCULATE(COUNTROWS(Bridge_Job_Skills), Bridge_Job_Skills[Skill_Name] = "Python") > 0))
+		formatString: #,0
+		displayFolder: Co-Occurrence
+		lineageTag: b8552c70-882f-5e0d-898c-b648ef8b16ca
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 678e115a-07d4-5d5c-b406-5188d337baa2
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Placeholder = text], {})
+				in
+					Source

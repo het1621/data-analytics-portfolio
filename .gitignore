@@ -14,3 +14,8 @@ data/*.csv
 *.db
 *.duckdb
 *.sqlite3
+
+# Power BI Local Cache & User Settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json

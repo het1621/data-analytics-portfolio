@@ -1,0 +1,138 @@
+table _Measures
+	lineageTag: c646e11c-c540-5f9a-845c-cde1ece1649f
+
+	measure 'Total Revenue' = SUM(fact_orders[merchandise_revenue])
+		formatString: "R$"#,0.00
+		displayFolder: Financials
+		lineageTag: 7e952e8a-b73b-503d-b43d-7dc9ada8e5c2
+
+	measure 'Total Freight' = SUM(fact_orders[freight_revenue])
+		formatString: "R$"#,0.00
+		displayFolder: Financials
+		lineageTag: 86c56961-9761-54be-af50-d320a6c16cdf
+
+	measure 'Total Gross Order Value' = [Total Revenue] + [Total Freight]
+		formatString: "R$"#,0.00
+		displayFolder: Financials
+		lineageTag: a0f120d2-cc78-56f0-89e9-fcab75093c3f
+
+	measure 'Item Revenue' = SUM(fact_order_items[price])
+		formatString: "R$"#,0.00
+		displayFolder: Financials
+		lineageTag: bd09533f-bc7c-5bed-b6d4-97c8ccf54493
+
+	measure 'Items Sold' = COUNTROWS(fact_order_items)
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: aaab375f-16ea-5c67-8db1-1bd8fcadadea
+
+	measure 'Total Orders' = DISTINCTCOUNT(fact_orders[order_id])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 6290acc3-0918-5962-aadd-a838f3161157
+
+	measure 'Delivered Orders' = CALCULATE([Total Orders], fact_orders[order_status] = "delivered")
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 3137998f-43ed-5f27-8d03-ffb661198946
+
+	measure AOV = DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: "R$"#,0.00
+		displayFolder: Financials
+		lineageTag: 7462fd4a-4a42-52db-9991-1f8956d9a21e
+
+	measure 'Total Unique Customers' = DISTINCTCOUNT(fact_orders[customer_unique_id])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: f7648644-e495-5074-9694-e5b4995b6502
+
+	measure 'Active Sellers' = DISTINCTCOUNT(fact_order_items[seller_id])
+		formatString: #,0
+		displayFolder: Sellers
+		lineageTag: 2bd16f12-d170-5911-af2e-b6595fd546d5
+
+	measure 'Repeat Customers' = COUNTROWS(FILTER(VALUES(fact_orders[customer_unique_id]), CALCULATE([Delivered Orders]) >= 2))
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 9f20f957-f20e-50f3-a57e-b9fc16ea03f1
+
+	measure 'Repeat Rate %' = DIVIDE([Repeat Customers], CALCULATE([Total Unique Customers], fact_orders[order_status] = "delivered"), 0)
+		formatString: 0.00%
+		displayFolder: Customers
+		lineageTag: 91ee9161-11a6-5060-b498-a0ad50625258
+
+	measure 'Delivered w/ Date' = CALCULATE([Total Orders], NOT ISBLANK(fact_orders[is_late_delivery]))
+		formatString: #,0
+		displayFolder: Logistics
+		lineageTag: 6b3a493a-8462-5c86-b6f5-801df2518c4b
+
+	measure 'Late Deliveries' = CALCULATE([Total Orders], fact_orders[is_late_delivery] = 1)
+		formatString: #,0
+		displayFolder: Logistics
+		lineageTag: 511599a1-69c5-5a29-b932-214808fc25f5
+
+	measure 'On-Time Deliveries' = CALCULATE([Total Orders], fact_orders[is_late_delivery] = 0)
+		formatString: #,0
+		displayFolder: Logistics
+		lineageTag: 0060f914-1d6a-5670-a410-25f450b9d4b6
+
+	measure 'Late Delivery Rate %' = DIVIDE([Late Deliveries], [Delivered w/ Date], 0)
+		formatString: 0.00%
+		displayFolder: Logistics
+		lineageTag: 5654072f-2c5f-5b2b-8f83-630529ef4eb5
+
+	measure 'Avg Delivery Days' = AVERAGE(fact_orders[actual_delivery_days])
+		formatString: 0.0
+		displayFolder: Logistics
+		lineageTag: 474bf5f7-6117-529b-bab6-8abdea521cb6
+
+	measure 'Avg Days Overdue' = CALCULATE(AVERAGE(fact_orders[days_delay_vs_estimate]), fact_orders[is_late_delivery] = 1)
+		formatString: 0.0
+		displayFolder: Logistics
+		lineageTag: aa15045a-30de-5b81-91e9-5e7738e65d95
+
+	measure 'Avg Review Score' = AVERAGE(fact_orders[review_score])
+		formatString: 0.00
+		displayFolder: Satisfaction
+		lineageTag: 35ab988d-9e4b-561b-8ce8-cc0409f3c3b9
+
+	measure 'Avg Review (On-Time)' = CALCULATE([Avg Review Score], fact_orders[is_late_delivery] = 0)
+		formatString: 0.00
+		displayFolder: Satisfaction
+		lineageTag: d43b4207-f1b6-5b6b-866a-f0acb7696b8f
+
+	measure 'Avg Review (Late)' = CALCULATE([Avg Review Score], fact_orders[is_late_delivery] = 1)
+		formatString: 0.00
+		displayFolder: Satisfaction
+		lineageTag: 3da189d0-2891-51a6-a3dd-ba89ae4769c1
+
+	measure 'Review Score Gap' = [Avg Review (On-Time)] - [Avg Review (Late)]
+		formatString: 0.00
+		displayFolder: Satisfaction
+		lineageTag: a36adf2e-e98a-506a-8355-a81de287930b
+
+	measure '1-Star Rate %' = DIVIDE(CALCULATE([Total Orders], fact_orders[review_score] = 1), CALCULATE([Total Orders], NOT ISBLANK(fact_orders[review_score])), 0)
+		formatString: 0.0%
+		displayFolder: Satisfaction
+		lineageTag: 417e422e-0b13-5009-b4a6-6f626c24fb8e
+
+	measure '1-Star Rate (Late)' = CALCULATE([1-Star Rate %], fact_orders[is_late_delivery] = 1)
+		formatString: 0.0%
+		displayFolder: Satisfaction
+		lineageTag: 70ceea76-e171-53ec-8053-902af8b7ab25
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 8914a989-9c5b-5961-a0d3-5a35a8ed79e0
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Placeholder = text], {})
+				in
+					Source
+

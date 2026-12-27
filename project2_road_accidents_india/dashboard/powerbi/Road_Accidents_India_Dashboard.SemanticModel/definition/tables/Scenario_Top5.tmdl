@@ -1,0 +1,80 @@
+table Scenario_Top5
+	lineageTag: 54ab7c4b-9faf-59bc-a3d7-0f2310aec2af
+
+	column Rank
+		dataType: int64
+		lineageTag: 0169b1f4-239c-5ab4-9189-a76031844814
+		summarizeBy: none
+		sourceColumn: Rank
+
+	column State
+		dataType: string
+		lineageTag: 982ad8d5-ead2-51bc-b833-695edc160136
+		summarizeBy: none
+		sourceColumn: State
+
+	column Baseline_Accidents_2022
+		dataType: int64
+		formatString: #,0
+		lineageTag: df41fb72-1427-5025-8080-00bec2b5bb1f
+		summarizeBy: sum
+		sourceColumn: Baseline_Accidents_2022
+
+	column Baseline_Fatalities_2022
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5707bb69-365b-5a1d-864f-6e37970c52f3
+		summarizeBy: sum
+		sourceColumn: Baseline_Fatalities_2022
+
+	column Baseline_Severity_Pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a8eeaee3-5085-5dc9-9e6b-fc24446f8274
+		summarizeBy: none
+		sourceColumn: Baseline_Severity_Pct
+
+	column Target_Fatalities
+		dataType: int64
+		formatString: #,0
+		lineageTag: 46e26521-893b-567a-8cca-4810d2cbd848
+		summarizeBy: sum
+		sourceColumn: Target_Fatalities
+
+	column Lives_Saved_Yearly
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7f53a1b0-71d7-5837-bf33-b3c586570c99
+		summarizeBy: sum
+		sourceColumn: Lives_Saved_Yearly
+
+	column Budget_Allocated_Cr
+		dataType: double
+		formatString: "₹"#,0.00
+		lineageTag: 80c297e9-6a00-5ce3-bf0d-681f912ec4a9
+		summarizeBy: sum
+		sourceColumn: Budget_Allocated_Cr
+
+	column Cost_Per_Life_Lakhs
+		dataType: double
+		formatString: "₹"#,0.00
+		lineageTag: ff55bb10-c15c-5081-bd8d-7c746953ec82
+		summarizeBy: average
+		sourceColumn: Cost_Per_Life_Lakhs
+
+	partition Scenario_Top5 = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [Rank = Int64.Type, State = text, Baseline_Accidents_2022 = Int64.Type, Baseline_Fatalities_2022 = Int64.Type, Baseline_Severity_Pct = number, Target_Fatalities = Int64.Type, Lives_Saved_Yearly = Int64.Type, Budget_Allocated_Cr = number, Cost_Per_Life_Lakhs = number],
+						{
+							{1, "Bihar", 10801, 8898, 0.8238, 8008, 890, 216.39, 24.31},
+							{2, "Punjab", 6128, 4688, 0.765, 4219, 469, 114.0, 24.31},
+							{3, "Jharkhand", 5175, 3898, 0.7532, 3508, 390, 94.79, 24.31},
+							{4, "Uttarakhand", 1674, 1042, 0.6225, 938, 104, 25.34, 24.37},
+							{5, "Uttar Pradesh", 41746, 22595, 0.5412, 20335, 2260, 549.47, 24.31}
+						}
+					)
+				in
+					Source

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "e7734990933d5d57786d",
+  "position": {
+    "x": 24,
+    "y": 680,
+    "z": 9,
+    "height": 376,
+    "width": 1320,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Metric"
+                }
+              },
+              "queryRef": "AB_Summary.Metric",
+              "nativeQueryRef": "Metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Role"
+                }
+              },
+              "queryRef": "AB_Summary.Role",
+              "nativeQueryRef": "Role"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Control_Gate30"
+                }
+              },
+              "queryRef": "AB_Summary.Control_Gate30",
+              "nativeQueryRef": "Control_Gate30"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Test_Gate40"
+                }
+              },
+              "queryRef": "AB_Summary.Test_Gate40",
+              "nativeQueryRef": "Test_Gate40"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Diff_Pts"
+                }
+              },
+              "queryRef": "AB_Summary.Diff_Pts",
+              "nativeQueryRef": "Diff_Pts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Wald_CI_95"
+                }
+              },
+              "queryRef": "AB_Summary.Wald_CI_95",
+              "nativeQueryRef": "Wald_CI_95"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Boot_CI_95"
+                }
+              },
+              "queryRef": "AB_Summary.Boot_CI_95",
+              "nativeQueryRef": "Boot_CI_95"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Z_Stat"
+                }
+              },
+              "queryRef": "AB_Summary.Z_Stat",
+              "nativeQueryRef": "Z_Stat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "P_Value"
+                }
+              },
+              "queryRef": "AB_Summary.P_Value",
+              "nativeQueryRef": "P_Value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AB_Summary"
+                    }
+                  },
+                  "Property": "Decision"
+                }
+              },
+              "queryRef": "AB_Summary.Decision",
+              "nativeQueryRef": "Decision"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Statistical Hypothesis Testing & 10,000-Draw Bootstrap Summary'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8E6E1'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

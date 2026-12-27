@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Fact_Road_Accidents", "Dim_State", "Dim_Year", "Scenario_Top5", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Road_Accidents
+ref table Dim_State
+ref table Dim_Year
+ref table Scenario_Top5
+ref table _Measures
+
+ref cultureInfo en-US

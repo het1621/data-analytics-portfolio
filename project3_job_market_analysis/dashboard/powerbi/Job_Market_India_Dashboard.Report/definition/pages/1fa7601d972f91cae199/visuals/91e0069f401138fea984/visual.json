@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "91e0069f401138fea984",
+  "position": {
+    "x": 970,
+    "y": 680,
+    "z": 10,
+    "height": 376,
+    "width": 926,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Salary_By_Skill"
+                    }
+                  },
+                  "Property": "Skill"
+                }
+              },
+              "queryRef": "Salary_By_Skill.Skill",
+              "nativeQueryRef": "Skill"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Salary_By_Skill"
+                    }
+                  },
+                  "Property": "Disclosed_Salary_Sample_Size"
+                }
+              },
+              "queryRef": "Salary_By_Skill.Disclosed_Salary_Sample_Size",
+              "nativeQueryRef": "Disclosed_Salary_Sample_Size"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Salary_By_Skill"
+                    }
+                  },
+                  "Property": "Avg_Salary_Lakhs"
+                }
+              },
+              "queryRef": "Salary_By_Skill.Avg_Salary_Lakhs",
+              "nativeQueryRef": "Avg_Salary_Lakhs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Salary_By_Skill"
+                    }
+                  },
+                  "Property": "Median_Salary_Lakhs"
+                }
+              },
+              "queryRef": "Salary_By_Skill.Median_Salary_Lakhs",
+              "nativeQueryRef": "Median_Salary_Lakhs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Salary_By_Skill"
+                    }
+                  },
+                  "Property": "Salary_Premium_Pct"
+                }
+              },
+              "queryRef": "Salary_By_Skill.Salary_Premium_Pct",
+              "nativeQueryRef": "Salary_Premium_Pct"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Salary_By_Skill"
+                  }
+                },
+                "Property": "Avg_Salary_Lakhs"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Skill Salary Premium Detail Table'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

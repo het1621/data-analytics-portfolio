@@ -1,0 +1,7 @@
+relationship ef6ec840-30e8-5583-a348-665b7ab1699a
+	fromColumn: Fact_Road_Accidents.State_UT
+	toColumn: Dim_State.State_UT
+
+relationship 774a5ed2-e0e4-5da5-bef6-5cfeda6d8e35
+	fromColumn: Fact_Road_Accidents.Year
+	toColumn: Dim_Year.Year

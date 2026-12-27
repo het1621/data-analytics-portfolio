@@ -1,0 +1,87 @@
+table _Measures
+	lineageTag: 4485c88f-3585-579a-82bc-6431660dc7de
+
+	measure 'Clean Players' = COUNTROWS(Cookie_Cats)
+		formatString: #,0
+		displayFolder: Sample
+		lineageTag: 919341eb-1ea5-53dd-9122-0d39e3747293
+
+	measure '1-Day Retention %' = DIVIDE(CALCULATE(COUNTROWS(Cookie_Cats), Cookie_Cats[retention_1] = TRUE()), COUNTROWS(Cookie_Cats), 0)
+		formatString: 0.00%
+		displayFolder: Retention
+		lineageTag: 944e0ee3-c43e-5421-8d28-f090d1c8f048
+
+	measure '7-Day Retention %' = DIVIDE(CALCULATE(COUNTROWS(Cookie_Cats), Cookie_Cats[retention_7] = TRUE()), COUNTROWS(Cookie_Cats), 0)
+		formatString: 0.00%
+		displayFolder: Retention
+		lineageTag: 854736fc-3645-5a69-ad5d-b6bcca7d3150
+
+	measure '7d Ret (gate_30)' = CALCULATE([7-Day Retention %], Cookie_Cats[version] = "gate_30")
+		formatString: 0.00%
+		displayFolder: Retention
+		lineageTag: 448150b8-cf46-5bc7-89de-9b8bfcfa07d1
+
+	measure '7d Ret (gate_40)' = CALCULATE([7-Day Retention %], Cookie_Cats[version] = "gate_40")
+		formatString: 0.00%
+		displayFolder: Retention
+		lineageTag: c7d5ed3f-6438-5a8c-93f0-5884fb058231
+
+	measure '7d Diff (% pts)' = ([7d Ret (gate_40)] - [7d Ret (gate_30)]) * 100
+		formatString: +0.00;-0.00;0.00" pp"
+		displayFolder: Retention
+		lineageTag: 358a390c-9f76-542b-ae86-ccc9ba8e4cc7
+
+	measure 'SRM p-value' = 0.0086
+		formatString: 0.0000
+		displayFolder: Audit
+		lineageTag: 5612bf7a-eb47-5394-8092-0131ee86426a
+
+	measure 'Achieved Power %' = 0.8165
+		formatString: 0.00%
+		displayFolder: Audit
+		lineageTag: 92ffcdc2-e7dc-537c-b480-c362c1add804
+
+	measure 'MDE (% pts)' = 0.82
+		formatString: 0.00" pp"
+		displayFolder: Audit
+		lineageTag: 658b2f2b-1f23-50cd-99af-601b0291062a
+
+	measure 'Raw Outlier Max' = 49854
+		formatString: #,0
+		displayFolder: Audit
+		lineageTag: 258fc505-dfe1-5f44-82b6-288c6ac3dfa0
+
+	measure 'Duplicates Found' = 0
+		formatString: #,0
+		displayFolder: Audit
+		lineageTag: 9ffb1ca9-bd24-55e7-bf52-aa708c759d4a
+
+	measure 'Median Rounds' = MEDIAN(Cookie_Cats[sum_gamerounds])
+		formatString: #,0
+		displayFolder: Gameplay
+		lineageTag: 429f65b3-ad44-59de-85a3-3c1b15e03d93
+
+	measure 'Avg Rounds' = AVERAGE(Cookie_Cats[sum_gamerounds])
+		formatString: 0.0
+		displayFolder: Gameplay
+		lineageTag: 3739de14-f847-59b5-9abf-19a8f59fa9df
+
+	measure 'Zero-Round %' = DIVIDE(CALCULATE(COUNTROWS(Cookie_Cats), Cookie_Cats[sum_gamerounds] = 0), COUNTROWS(Cookie_Cats), 0)
+		formatString: 0.00%
+		displayFolder: Gameplay
+		lineageTag: 17521d50-e92b-58dd-8a57-2d9a3c3877f3
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 67795d82-7d4d-5c8e-8689-ee9469a5df43
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Placeholder = text], {})
+				in
+					Source

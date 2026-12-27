@@ -1,0 +1,60 @@
+table Power_Table
+	lineageTag: 0bf9f514-66e5-5f23-b74f-8f661f7bf7aa
+
+	column Target_Lift
+		dataType: string
+		sortByColumn: Sort_Order
+		lineageTag: bd3ec69e-6553-5463-a840-e5cbd2e4757c
+		summarizeBy: none
+		sourceColumn: Target_Lift
+
+	column Sort_Order
+		dataType: int64
+		isHidden
+		lineageTag: 8a7c6fb9-97ad-58ee-a244-04c70a7bd93d
+		summarizeBy: none
+		sourceColumn: Sort_Order
+
+	column Relative_Lift
+		dataType: string
+		lineageTag: 12191425-5198-5b2f-b13a-b77e7af57522
+		summarizeBy: none
+		sourceColumn: Relative_Lift
+
+	column Cohens_h
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 1bf5f7f5-6ec9-5c7b-a5a8-31c60e9d105f
+		summarizeBy: none
+		sourceColumn: Cohens_h
+
+	column Players_Per_Arm
+		dataType: int64
+		formatString: #,0
+		lineageTag: 655d1557-b3d5-5965-a785-f4218f137ace
+		summarizeBy: sum
+		sourceColumn: Players_Per_Arm
+
+	column Total_Players
+		dataType: int64
+		formatString: #,0
+		lineageTag: 32d0bb9e-2f59-5409-9ef8-8dccf15abfa1
+		summarizeBy: sum
+		sourceColumn: Total_Players
+
+	partition Power_Table = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [Target_Lift = text, Sort_Order = Int64.Type, Relative_Lift = text, Cohens_h = number, Players_Per_Arm = Int64.Type, Total_Players = Int64.Type],
+						{
+							{"Current MDE (0.82 pp)", 1, "4.29%", 0.0206, 44699, 89398},
+							{"+1.0 pp abs", 2, "+5.3%", 0.0252, 29860, 59720},
+							{"+0.5 pp abs", 3, "+2.6%", 0.0127, 118289, 236578},
+							{"+0.2 pp abs", 4, "+1.1%", 0.0051, 734938, 1469876},
+							{"+0.1 pp abs", 5, "+0.5%", 0.0025, 2933887, 5867774}
+						}
+					)
+				in
+					Source

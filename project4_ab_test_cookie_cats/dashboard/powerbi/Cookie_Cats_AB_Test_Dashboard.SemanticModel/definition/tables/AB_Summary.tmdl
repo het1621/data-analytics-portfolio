@@ -1,0 +1,95 @@
+table AB_Summary
+	lineageTag: b3edfac6-2bc5-5880-bbdb-2e4a7d9f2d32
+
+	column Metric
+		dataType: string
+		lineageTag: eae1e81c-c626-584d-b948-7027e740df5d
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Role
+		dataType: string
+		lineageTag: e0ab395b-ccdc-5b0f-a535-0478f96f03d2
+		summarizeBy: none
+		sourceColumn: Role
+
+	column Control_Gate30
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 887c920d-ff67-5221-bce4-4953fe42abdb
+		summarizeBy: none
+		sourceColumn: Control_Gate30
+
+	column Test_Gate40
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 2b0b7b64-ee53-5f00-a31a-1d32426a07c8
+		summarizeBy: none
+		sourceColumn: Test_Gate40
+
+	column Diff_Pts
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 03c58450-75c5-5e32-988d-865f3fa7a188
+		summarizeBy: none
+		sourceColumn: Diff_Pts
+
+	column Rel_Lift_Pct
+		dataType: double
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: aae398b2-9e0d-5921-98b1-cb8174c332d2
+		summarizeBy: none
+		sourceColumn: Rel_Lift_Pct
+
+	column Wald_CI_95
+		dataType: string
+		lineageTag: 2499e336-54fa-589c-b939-f416670e8fb1
+		summarizeBy: none
+		sourceColumn: Wald_CI_95
+
+	column Boot_CI_95
+		dataType: string
+		lineageTag: ae0ad3a6-a791-5b0c-b32f-237419292986
+		summarizeBy: none
+		sourceColumn: Boot_CI_95
+
+	column Z_Stat
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 01317056-e34c-5524-b346-fe014042a013
+		summarizeBy: none
+		sourceColumn: Z_Stat
+
+	column P_Value
+		dataType: double
+		formatString: 0.00000
+		lineageTag: 1d067b37-9a72-5ef7-9213-ff410e7bc076
+		summarizeBy: none
+		sourceColumn: P_Value
+
+	column Cohens_h
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 6114d765-bce7-526f-9c7b-2a8b54c6ce93
+		summarizeBy: none
+		sourceColumn: Cohens_h
+
+	column Decision
+		dataType: string
+		lineageTag: 4f8feb75-7c5d-5fcf-b922-885876055ab3
+		summarizeBy: none
+		sourceColumn: Decision
+
+	partition AB_Summary = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [Metric = text, Role = text, Control_Gate30 = number, Test_Gate40 = number, Diff_Pts = number, Rel_Lift_Pct = number, Wald_CI_95 = text, Boot_CI_95 = text, Z_Stat = number, P_Value = number, Cohens_h = number, Decision = text],
+						{
+							{"7-Day Retention", "Primary", 0.19018, 0.182, -0.82, -0.043, "[-1.33%, -0.31%]", "[-1.33%, -0.32%]", -3.1574, 0.00159, -0.021, "Reject H0 (Significant)"},
+							{"1-Day Retention", "Secondary", 0.4482, 0.44228, -0.59, -0.0132, "[-1.24%, +0.06%]", "[-1.23%, +0.05%]", -1.7871, 0.07392, -0.0119, "Fail to Reject"}
+						}
+					)
+				in
+					Source

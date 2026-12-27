@@ -1,0 +1,61 @@
+table Cookie_Cats
+	lineageTag: 018ea31d-4e11-5b92-8919-3a11248e29cb
+
+	column userid
+		dataType: string
+		isKey
+		lineageTag: 80b605fc-ad81-5d29-9eed-72ef96bcf12f
+		summarizeBy: none
+		sourceColumn: userid
+
+	column version
+		dataType: string
+		lineageTag: c12dde3f-304f-58e0-9c7e-e296029543d2
+		summarizeBy: none
+		sourceColumn: version
+
+	column sum_gamerounds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 410415fc-b795-5a7f-9389-5c4baf599774
+		summarizeBy: sum
+		sourceColumn: sum_gamerounds
+
+	column retention_1
+		dataType: boolean
+		lineageTag: d463dc18-f089-5560-839d-0e09438fbc41
+		summarizeBy: none
+		sourceColumn: retention_1
+
+	column retention_7
+		dataType: boolean
+		lineageTag: 94fc233b-6c06-5351-95c0-c734ec78e6fe
+		summarizeBy: none
+		sourceColumn: retention_7
+
+	column Rounds_Bucket
+		dataType: string
+		sortByColumn: Bucket_Sort
+		lineageTag: 8fc2ab4c-18f7-55ca-a8a9-26a181587823
+		summarizeBy: none
+		sourceColumn: Rounds_Bucket
+
+	column Bucket_Sort
+		dataType: int64
+		isHidden
+		lineageTag: ac2203fd-8d2b-5bd1-a3dc-c2037dd806e7
+		summarizeBy: none
+		sourceColumn: Bucket_Sort
+
+	partition Cookie_Cats = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("c:\Users\ratan\OneDrive\Desktop\DA projects\project4_ab_test_cookie_cats\data\cookie_cats.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"userid", type text}, {"version", type text}, {"sum_gamerounds", Int64.Type}, {"retention_1", type logical}, {"retention_7", type logical}}, "en-US"),
+					#"Filter Outliers" = Table.SelectRows(#"Changed Type", each [sum_gamerounds] <= 10000),
+					#"Add Bucket" = Table.AddColumn(#"Filter Outliers", "Rounds_Bucket", each if [sum_gamerounds] = 0 then "0 rounds" else if [sum_gamerounds] <= 29 then "1-29 rounds" else if [sum_gamerounds] <= 39 then "30-39 rounds" else if [sum_gamerounds] <= 99 then "40-99 rounds" else "100+ rounds", type text),
+					#"Add Sort" = Table.AddColumn(#"Add Bucket", "Bucket_Sort", each if [sum_gamerounds] = 0 then 1 else if [sum_gamerounds] <= 29 then 2 else if [sum_gamerounds] <= 39 then 3 else if [sum_gamerounds] <= 99 then 4 else 5, Int64.Type)
+				in
+					#"Add Sort"

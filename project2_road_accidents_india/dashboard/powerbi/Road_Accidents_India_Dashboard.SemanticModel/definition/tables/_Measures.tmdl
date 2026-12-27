@@ -1,0 +1,87 @@
+table _Measures
+	lineageTag: 0d5f362a-87c5-50c4-9117-bf6c3fd24b17
+
+	measure 'Total Accidents' = SUM(Fact_Road_Accidents[Total_Accidents])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 6c26dcec-abfc-5e07-9dfb-85ca7db58347
+
+	measure 'Total Fatalities' = SUM(Fact_Road_Accidents[Persons_Killed])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 01acc98a-0417-58ab-9275-227716ee22fc
+
+	measure 'Total Injured (Approx)' = SUM(Fact_Road_Accidents[Persons_Injured])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: ba34cc72-540d-5d80-8113-96365c5e5f69
+
+	measure 'Fatality Severity %' = DIVIDE([Total Fatalities], [Total Accidents], 0)
+		formatString: 0.00%
+		displayFolder: Rates
+		lineageTag: 43129281-9f96-5543-98e4-e6417d103180
+
+	measure 'Accidents per 100k' = DIVIDE([Total Accidents] * 100000, SUM(Dim_State[Projected_Population_2021]) * DISTINCTCOUNT(Fact_Road_Accidents[Year]), 0)
+		formatString: 0.00
+		displayFolder: Per-Capita
+		lineageTag: cfc8511c-e0bb-5e28-b91b-16ee25d86601
+
+	measure 'Fatalities per 100k' = DIVIDE([Total Fatalities] * 100000, SUM(Dim_State[Projected_Population_2021]) * DISTINCTCOUNT(Fact_Road_Accidents[Year]), 0)
+		formatString: 0.00
+		displayFolder: Per-Capita
+		lineageTag: d6c49878-1357-5078-b944-83847b6a13b3
+
+	measure 'States & UTs Count' = DISTINCTCOUNT(Fact_Road_Accidents[State_UT])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 23b52d96-827c-5208-875d-d97e3a086e35
+
+	measure 'Highest State Severity %' = MAXX(VALUES(Dim_State[State_UT]), [Fatality Severity %])
+		formatString: 0.00%
+		displayFolder: Rates
+		lineageTag: 94c51c51-b487-59c1-986b-4afa01d800f6
+
+	measure 'Lowest State Severity %' = MINX(FILTER(VALUES(Dim_State[State_UT]), [Total Accidents] > 0), [Fatality Severity %])
+		formatString: 0.00%
+		displayFolder: Rates
+		lineageTag: 54ccc103-8985-5f36-8034-854b97d62815
+
+	measure 'Scenario Budget (Cr)' = SUM(Scenario_Top5[Budget_Allocated_Cr])
+		formatString: "₹"#,0.00" Cr"
+		displayFolder: Scenario
+		lineageTag: cbd3620e-fd6e-520d-a144-ca4e5e3abb1a
+
+	measure 'Scenario Base Fatalities' = SUM(Scenario_Top5[Baseline_Fatalities_2022])
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: c4ec200f-54f9-5723-9a8c-404f0f99483c
+
+	measure 'Scenario Target Fatalities' = SUM(Scenario_Top5[Target_Fatalities])
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: db11e6e8-ff8e-50e0-b7c1-8a7989ac67e0
+
+	measure 'Lives Saved / Year' = SUM(Scenario_Top5[Lives_Saved_Yearly])
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 017967c1-b65a-5ab7-9448-cdf83a00dd39
+
+	measure 'Cost per Life (Lakhs)' = DIVIDE([Scenario Budget (Cr)] * 100, [Lives Saved / Year], 0)
+		formatString: "₹"#,0.00" L"
+		displayFolder: Scenario
+		lineageTag: 4a47f4ef-b295-554a-a955-2f1673391c40
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 853036e5-7c22-508c-9e44-7314966a6e13
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Placeholder = text], {})
+				in
+					Source

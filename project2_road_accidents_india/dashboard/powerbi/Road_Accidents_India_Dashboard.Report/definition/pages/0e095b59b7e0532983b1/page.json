@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "0e095b59b7e0532983b1",
+  "displayName": "Policy Budget Model",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

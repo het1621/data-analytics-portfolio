@@ -1,0 +1,66 @@
+table dim_date
+	lineageTag: aba30cf1-1815-54ad-b0bb-b6ff46e04cd9
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 380cf13f-7b2a-5017-b6c9-15d4b1dabc5d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: f63ece98-d329-50d1-960b-55297b190bdd
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 7ff286ff-47b0-5dfb-a820-8fed3324a494
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNumber
+		dataType: int64
+		lineageTag: bfe416d1-ad7c-5f13-b3e2-16f46bde942a
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column MonthName
+		dataType: string
+		lineageTag: 71547790-c321-5a7e-b786-d86122633da1
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+	column YearMonth
+		dataType: string
+		lineageTag: eb4b349a-a698-5eaf-af4b-bb266484b4a4
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: adff36de-eec4-5440-a7b6-1425d49bd385
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column IsWeekend
+		dataType: int64
+		lineageTag: 60603b39-d5d4-5325-985d-732c551b7d50
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("c:\Users\ratan\OneDrive\Desktop\DA projects\dashboard\clean_star_schema\dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"DayOfWeek", type text}, {"IsWeekend", Int64.Type}}, "en-US")
+				in
+					#"Changed Type"
+

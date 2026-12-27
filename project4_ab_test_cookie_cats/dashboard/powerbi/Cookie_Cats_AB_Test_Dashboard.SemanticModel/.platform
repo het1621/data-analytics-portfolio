@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Cookie_Cats_AB_Test_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f89049b9-f943-4404-8081-faaf13cce7d8"
+  }
+}

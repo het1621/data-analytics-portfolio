@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Fact_Job_Postings", "Bridge_Job_Skills", "Dim_Skill", "Dim_Secondary_Skill", "Dim_City", "Dim_Experience", "Salary_By_Skill", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Job_Postings
+ref table Bridge_Job_Skills
+ref table Dim_Skill
+ref table Dim_Secondary_Skill
+ref table Dim_City
+ref table Dim_Experience
+ref table Salary_By_Skill
+ref table _Measures
+
+ref cultureInfo en-US

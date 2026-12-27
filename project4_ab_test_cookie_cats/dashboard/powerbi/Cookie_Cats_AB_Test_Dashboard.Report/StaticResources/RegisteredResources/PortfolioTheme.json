@@ -1,0 +1,119 @@
+{
+  "name": "PortfolioTheme",
+  "dataColors": [
+    "#50A67E",
+    "#C7395D",
+    "#E3AE33",
+    "#575E5B",
+    "#78B7D8",
+    "#B4A6D6",
+    "#9ACAB2",
+    "#E6C775",
+    "#DF8BA0",
+    "#8F9492"
+  ],
+  "background": "#F3F2EE",
+  "foreground": "#141514",
+  "tableAccent": "#50A67E",
+  "good": "#50A67E",
+  "neutral": "#E3AE33",
+  "bad": "#C7395D",
+  "maximum": "#50A67E",
+  "center": "#E3AE33",
+  "minimum": "#F4E4E8",
+  "null": "#D8D6D0",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E8E6E1"
+              }
+            },
+            "radius": 20
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#141514"
+              }
+            },
+            "fontSize": 13,
+            "fontFamily": "Georgia"
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F2EE"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#141514"
+              }
+            },
+            "fontSize": 30,
+            "fontFamily": "Georgia"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#575E5B"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}

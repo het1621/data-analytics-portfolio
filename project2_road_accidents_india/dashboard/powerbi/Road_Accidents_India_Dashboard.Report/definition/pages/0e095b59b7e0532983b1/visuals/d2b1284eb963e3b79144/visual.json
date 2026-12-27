@@ -1,0 +1,234 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "d2b1284eb963e3b79144",
+  "position": {
+    "x": 24,
+    "y": 680,
+    "z": 8,
+    "height": 376,
+    "width": 1230,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Rank"
+                }
+              },
+              "queryRef": "Scenario_Top5.Rank",
+              "nativeQueryRef": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Scenario_Top5.State",
+              "nativeQueryRef": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Baseline_Accidents_2022"
+                }
+              },
+              "queryRef": "Scenario_Top5.Baseline_Accidents_2022",
+              "nativeQueryRef": "Baseline_Accidents_2022"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Baseline_Fatalities_2022"
+                }
+              },
+              "queryRef": "Scenario_Top5.Baseline_Fatalities_2022",
+              "nativeQueryRef": "Baseline_Fatalities_2022"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Baseline_Severity_Pct"
+                }
+              },
+              "queryRef": "Scenario_Top5.Baseline_Severity_Pct",
+              "nativeQueryRef": "Baseline_Severity_Pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Target_Fatalities"
+                }
+              },
+              "queryRef": "Scenario_Top5.Target_Fatalities",
+              "nativeQueryRef": "Target_Fatalities"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Lives_Saved_Yearly"
+                }
+              },
+              "queryRef": "Scenario_Top5.Lives_Saved_Yearly",
+              "nativeQueryRef": "Lives_Saved_Yearly"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Budget_Allocated_Cr"
+                }
+              },
+              "queryRef": "Scenario_Top5.Budget_Allocated_Cr",
+              "nativeQueryRef": "Budget_Allocated_Cr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scenario_Top5"
+                    }
+                  },
+                  "Property": "Cost_Per_Life_Lakhs"
+                }
+              },
+              "queryRef": "Scenario_Top5.Cost_Per_Life_Lakhs",
+              "nativeQueryRef": "Cost_Per_Life_Lakhs"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'State Allocation Breakdown (2022 Baseline)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

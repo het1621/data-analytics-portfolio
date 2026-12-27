@@ -1,0 +1,69 @@
+table Fact_Job_Postings
+	lineageTag: 0c565fb9-7687-5c0e-b5f4-d8e37b0f6636
+
+	column job_id
+		dataType: string
+		isKey
+		lineageTag: 5f62497e-9f9a-5008-bd9a-d202e8708894
+		summarizeBy: none
+		sourceColumn: job_id
+
+	column raw_title
+		dataType: string
+		lineageTag: 10f86678-498f-571f-82cd-ead58d851563
+		summarizeBy: none
+		sourceColumn: raw_title
+
+	column Standard_Role
+		dataType: string
+		lineageTag: 46ba9f43-b76a-5f87-8ab9-a27ddf8d4ad2
+		summarizeBy: none
+		sourceColumn: Standard_Role
+
+	column company
+		dataType: string
+		lineageTag: 68560e04-7f19-56d6-9251-67f16c6a193a
+		summarizeBy: none
+		sourceColumn: company
+
+	column city
+		dataType: string
+		lineageTag: a4ad810c-dd75-583a-8462-8a656afa4646
+		summarizeBy: none
+		sourceColumn: city
+
+	column Experience_Level
+		dataType: string
+		lineageTag: 1f1d3b91-631c-564c-b04a-0f367709a7f0
+		summarizeBy: none
+		sourceColumn: Experience_Level
+
+	column has_salary
+		dataType: int64
+		lineageTag: 6363099b-eb8d-595b-980f-5e1c4d12e328
+		summarizeBy: none
+		sourceColumn: has_salary
+
+	column salary_lakhs
+		dataType: double
+		formatString: "₹"#,0.00" L"
+		lineageTag: f611613c-a23d-50be-819d-9c15328b517b
+		summarizeBy: average
+		sourceColumn: salary_lakhs
+
+	column Skills_Count
+		dataType: int64
+		lineageTag: 0cadec63-d124-5975-b463-0709b0dc6f4c
+		summarizeBy: average
+		sourceColumn: Skills_Count
+
+	partition Fact_Job_Postings = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("c:\Users\ratan\OneDrive\Desktop\DA projects\project3_job_market_analysis\dashboard\clean_job_postings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"job_id", type text}, {"raw_title", type text}, {"Standard_Role", type text}, {"company", type text}, {"city", type text}, {"Experience_Level", type text}, {"has_salary", Int64.Type}, {"salary_lakhs", type number}, {"Skills_Count", Int64.Type}}, "en-US"),
+					#"Selected Columns" = Table.SelectColumns(#"Changed Type", {"job_id", "raw_title", "Standard_Role", "company", "city", "Experience_Level", "has_salary", "salary_lakhs", "Skills_Count"})
+				in
+					#"Selected Columns"

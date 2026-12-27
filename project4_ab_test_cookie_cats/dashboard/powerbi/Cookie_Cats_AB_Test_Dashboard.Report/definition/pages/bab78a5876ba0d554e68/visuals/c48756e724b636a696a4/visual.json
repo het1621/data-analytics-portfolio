@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c48756e724b636a696a4",
+  "position": {
+    "x": 1224,
+    "y": 264,
+    "z": 7,
+    "height": 396,
+    "width": 672,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Power_Table"
+                    }
+                  },
+                  "Property": "Target_Lift"
+                }
+              },
+              "queryRef": "Power_Table.Target_Lift",
+              "nativeQueryRef": "Target_Lift"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Power_Table"
+                    }
+                  },
+                  "Property": "Relative_Lift"
+                }
+              },
+              "queryRef": "Power_Table.Relative_Lift",
+              "nativeQueryRef": "Relative_Lift"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Power_Table"
+                    }
+                  },
+                  "Property": "Cohens_h"
+                }
+              },
+              "queryRef": "Power_Table.Cohens_h",
+              "nativeQueryRef": "Cohens_h"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Power_Table"
+                    }
+                  },
+                  "Property": "Players_Per_Arm"
+                }
+              },
+              "queryRef": "Power_Table.Players_Per_Arm",
+              "nativeQueryRef": "Players_Per_Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Power_Table"
+                    }
+                  },
+                  "Property": "Total_Players"
+                }
+              },
+              "queryRef": "Power_Table.Total_Players",
+              "nativeQueryRef": "Total_Players"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Power & Sample Size Table'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8E6E1'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
