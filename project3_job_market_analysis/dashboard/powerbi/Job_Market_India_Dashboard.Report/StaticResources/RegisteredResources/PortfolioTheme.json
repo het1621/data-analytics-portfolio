@@ -1,27 +1,27 @@
 {
   "name": "PortfolioTheme",
   "dataColors": [
-    "#0F2744",
-    "#2563EB",
-    "#0D9488",
-    "#D97706",
-    "#DC2626",
-    "#4F46E5",
-    "#0284C7",
-    "#059669",
-    "#7C3AED",
-    "#64748B"
+    "#50A67E",
+    "#C7395D",
+    "#E3AE33",
+    "#575E5B",
+    "#78B7D8",
+    "#B4A6D6",
+    "#9ACAB2",
+    "#E6C775",
+    "#DF8BA0",
+    "#8F9492"
   ],
-  "background": "#F4F6F9",
-  "foreground": "#0F172A",
-  "tableAccent": "#0F2744",
-  "good": "#0D9488",
-  "neutral": "#D97706",
-  "bad": "#DC2626",
-  "maximum": "#0F2744",
-  "center": "#60A5FA",
-  "minimum": "#E2E8F0",
-  "null": "#CBD5E1",
+  "background": "#F3F2EE",
+  "foreground": "#141514",
+  "tableAccent": "#50A67E",
+  "good": "#50A67E",
+  "neutral": "#E3AE33",
+  "bad": "#C7395D",
+  "maximum": "#50A67E",
+  "center": "#E3AE33",
+  "minimum": "#F4E4E8",
+  "null": "#D8D6D0",
   "visualStyles": {
     "*": {
       "*": {
@@ -41,10 +41,10 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E2E8F0"
+                "color": "#E8E6E1"
               }
             },
-            "radius": 8
+            "radius": 20
           }
         ],
         "visualHeader": [
@@ -56,11 +56,11 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#0F2744"
+                "color": "#141514"
               }
             },
-            "fontSize": 12,
-            "fontFamily": "Segoe UI Semibold"
+            "fontSize": 13,
+            "fontFamily": "Georgia"
           }
         ]
       }
@@ -80,7 +80,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F6F9"
+                "color": "#F3F2EE"
               }
             },
             "transparency": 0
@@ -94,11 +94,11 @@
           {
             "color": {
               "solid": {
-                "color": "#0F2744"
+                "color": "#141514"
               }
             },
-            "fontSize": 28,
-            "fontFamily": "Segoe UI Bold"
+            "fontSize": 30,
+            "fontFamily": "Georgia"
           }
         ],
         "categoryLabels": [
@@ -106,7 +106,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#64748B"
+                "color": "#575E5B"
               }
             },
             "fontSize": 11,

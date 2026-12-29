@@ -21,10 +21,10 @@
                   {
                     "value": "Indian Analytics Job Market & Skill Demand",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Bold",
+                      "fontFamily": "Georgia",
                       "fontSize": "24px",
-                      "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "fontWeight": "normal",
+                      "color": "#141514"
                     }
                   }
                 ],
@@ -37,7 +37,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12px",
-                      "color": "#CBD5E1"
+                      "color": "#575E5B"
                     }
                   }
                 ],
@@ -77,7 +77,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -99,7 +99,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -108,7 +108,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E8E6E1'"
                     }
                   }
                 }
@@ -117,7 +117,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "20D"
                 }
               }
             }
