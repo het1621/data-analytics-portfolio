@@ -137,8 +137,8 @@ for idx, (rank, state, pop, acc, fat, sev) in enumerate(top_5_data, start=start_
     ws_scen.cell(row=r_idx, column=5, value=acc).number_format = "#,##0"
     # Baseline Fatalities
     ws_scen.cell(row=r_idx, column=6, value=fat).number_format = "#,##0"
-    # Baseline Severity %
-    ws_scen.cell(row=r_idx, column=7, value=sev).number_format = "0.00%"
+    # Baseline Severity % (formula-driven so rounding never drifts target fatalities!)
+    ws_scen.cell(row=r_idx, column=7, value=f"=F{r_idx}/E{r_idx}").number_format = "0.00%"
     
     # Target Severity % = Baseline Severity * (1 - Reduction %)
     # Uses cell reference to D7 ($D$7 is Target Fatality Severity Reduction %)
@@ -149,9 +149,8 @@ for idx, (rank, state, pop, acc, fat, sev) in enumerate(top_5_data, start=start_
     c_scen_fat = ws_scen.cell(row=r_idx, column=9, value=f"=ROUND(E{r_idx}*H{r_idx}, 0)")
     c_scen_fat.number_format = "#,##0"
     
-    # Lives Saved = LET dynamic array formula demonstrating advanced Excel formula usage
-    # LET(base_fat, F{r_idx}, scen_fat, I{r_idx}, base_fat - scen_fat)
-    c_lives = ws_scen.cell(row=r_idx, column=10, value=f"=_xlfn.LET(base_fat, F{r_idx}, scen_fat, I{r_idx}, base_fat - scen_fat)")
+    # Lives Saved = explicit Excel-compatible formula (avoids _xlfn.LET stripping/None cache in non-365 Excel saves)
+    c_lives = ws_scen.cell(row=r_idx, column=10, value=f"=F{r_idx}-I{r_idx}")
     c_lives.number_format = "#,##0"
     c_lives.font = font_bold
     
@@ -216,14 +215,14 @@ ws_dash.views.sheetView[0].showGridLines = True
 
 ws_dash["B2"] = "India Road Safety Executive Overview (MoRTH 2018–2022)"
 ws_dash["B2"].font = font_title
-ws_dash["B3"] = "Dynamic Array Analysis & State Benchmark Engine"
+ws_dash["B3"] = "Dynamic Array Analysis & State Benchmark Engine (CSV 2022 sums; MoRTH PDF headline totals: 461,312 / 168,491 / 36.52%)"
 ws_dash["B3"].font = font_subtitle
 
-# National KPI Blocks (2022)
+# National KPI Blocks (2022) — formula-driven from Clean_Data (100% self-consistent!)
 kpis = [
-    ("TOTAL ACCIDENTS (2022)", 461312, "#,##0", "B5", "C6"),
-    ("TOTAL FATALITIES (2022)", 168491, "#,##0", "E5", "F6"),
-    ("NATIONAL SEVERITY RATE", 0.3652, "0.00%", "H5", "I6"),
+    ("TOTAL ACCIDENTS (2022)", "=SUMIFS(Clean_Data!C2:C181,Clean_Data!B2:B181,2022)", "#,##0", "B5", "C6"),
+    ("TOTAL FATALITIES (2022)", "=SUMIFS(Clean_Data!D2:D181,Clean_Data!B2:B181,2022)", "#,##0", "E5", "F6"),
+    ("NATIONAL SEVERITY RATE", "=E6/B6", "0.00%", "H5", "I6"),
     ("HIGHEST SEVERITY STATE", "Bihar (82.38%)", "@", "K5", "L6"),
 ]
 

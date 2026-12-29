@@ -11,7 +11,7 @@
 ## 1. Executive Summary & Quantified Resume Bullet
 
 ### Quantified Resume Bullet
-> **"Analyzed 5 years of MoRTH road accident data (2.1M+ accidents, 770k+ fatalities) across 36 Indian states/UTs using Python and Advanced Excel; identified an 8x fatality severity gap between high-reporting states (Kerala 9.8%, TN 22.6%) vs under-reported corridors (Bihar 82.4%, Punjab 76.5%), and modeled a ₹1,000 Cr targeted intervention saving 4,112 lives annually at ₹24.3L per life."**
+> **"Analyzed 5 years of state-wise road accident data (2.16M accidents, 752k fatalities across 36-entity CSV sums; MoRTH headline PDF cites 770k+) across 36 Indian states/UTs using Python and Advanced Excel; identified an 8.4× fatality severity gap between high-reporting states (Kerala 9.8%, TN 22.6%) vs under-reported corridors (Bihar 82.4%, Punjab 76.5%), and modeled a ₹1,000 Cr targeted intervention saving 4,112 lives annually at ₹24.32L per life."**
 
 ---
 
@@ -87,7 +87,8 @@ Data Cleaning & Normalization Pipeline:
 | **13** | **Chhattisgarh** | 13,264 | 5,824 | **43.91%** | 19.79 | Moderate Alert |
 | **14** | **Assam** | 7,023 | 2,994 | **42.63%** | 8.41 | Moderate Alert |
 | **15** | **Tripura** | 520 | 218 | **41.92%** | 5.23 | Moderate Alert |
-| ... | *National Average* | *461,312* | *168,491* | ***36.52%*** | *12.28* | Benchmark |
+| ... | *36-Entity CSV Sum (2022)* | *460,639* | *164,494* | ***35.71%*** | *11.99* | *CSV Baseline* |
+| ... | *MoRTH PDF Headline (2022)* | *461,312* | *168,491* | ***36.52%*** | *12.28* | *Published Ref.* |
 | **34** | **Tamil Nadu** | 64,105 | 14,504 | **22.63%** | 18.96 | High Reporting |
 | **36** | **Kerala** | 43,910 | 4,317 | **9.83%** | 12.09 | High Reporting |
 
@@ -129,14 +130,14 @@ Budget Allocation & Lives Saved Model (Top 5 Deadliest States):
 │ # │ State          │ Baseline Acc (22) │ Baseline Fatal (22) │ Target Fatalities │ Lives Saved / Year │ Allocated Budget (₹Cr) │
 ├───┼────────────────┼───────────────────┼─────────────────────┼───────────────────┼────────────────────┼────────────────────────┤
 │ 1 │ Bihar          │ 10,801            │  8,898              │  8,008            │   890 lives        │ ₹216.39 Cr             │
-│ 2 │ Punjab         │  6,128            │  4,688              │  4,219            │   469 lives        │ ₹114.00 Cr             │
+│ 2 │ Punjab         │  6,128            │  4,688              │  4,219            │   469 lives        │ ₹114.01 Cr             │
 │ 3 │ Jharkhand      │  5,175            │  3,898              │  3,508            │   390 lives        │ ₹94.79 Cr              │
 │ 4 │ Uttarakhand    │  1,674            │  1,042              │    938            │   104 lives        │ ₹25.34 Cr              │
-│ 5 │ Uttar Pradesh  │ 41,746            │ 22,595              │ 20,335            │ 2,260 lives        │ ₹549.47 Cr             │
+│ 5 │ Uttar Pradesh  │ 41,746            │ 22,595              │ 20,336            │ 2,259 lives        │ ₹549.48 Cr             │
 ├───┴────────────────┼───────────────────┼─────────────────────┼───────────────────┼────────────────────┼────────────────────────┤
-│ TOTALS             │ 65,524            │ 41,121              │ 37,008            │ 4,112 lives saved  │ ₹1,000.00 Cr           │
+│ TOTALS             │ 65,524            │ 41,121              │ 37,009            │ 4,112 lives saved  │ ₹1,000.01 Cr*          │
 └────────────────────┴───────────────────┴─────────────────────┴───────────────────┴────────────────────┴────────────────────────┘
-Cost-Effectiveness: ₹24.32 Lakhs per life saved.
+Cost-Effectiveness: ₹24.32 Lakhs per life saved (*individual rounded 2-dp state allocations sum to ₹1,000.01 Cr).
 ```
 
 ### Advanced Excel Formulas Implemented:

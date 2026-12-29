@@ -84,9 +84,9 @@ All figures are calculated directly from `data/olist.db` via `scripts/run_sql_an
 - **Total Orders Recorded**: 99,441
 - **Delivered Orders Analyzed**: 96,478 (97.02% completion rate)
 - **True Merchandise Revenue**: **R\$13,591,643.70**
-- **Total Freight Revenue**: **R\$1,985,353.08**
+- **Total Freight Revenue**: **R\$2,251,909.54** (`16.57%` of merchandise revenue; gross w/ freight **R\$15,843,553.24**)
 - **Average Order Value (AOV)**: **R\$136.68**
-- **Unique Consumers**: 93,358
+- **Unique Consumers**: 93,358 delivered (96,096 total)
 
 ### B. Delivery Lead Time & The Review Penalty
 - **On-Time Deliveries**: 88,649 orders (**91.89%** of delivered orders)
@@ -96,7 +96,7 @@ All figures are calculated directly from `data/olist.db` via `scripts/run_sql_an
 - **Late Deliveries**: 7,827 orders (**8.11%** of delivered orders)
   - Average lead time: **31.5 days** (**9.6 days overdue** past promised date)
   - Average Review Score: **2.57 / 5.00 stars**
-  - **45.2%** 1-star ratings (nearly 1 in every 2 late customers gives a 1-star review)
+  - **46.2%** 1-star ratings among reviewed late orders (**45.2%** incl. unreviewed late orders — nearly 1 in every 2 late customers gives a 1-star review)
 - **The Customer Satisfaction Gap**: **-1.72 stars** drop when delivery is delayed.
 
 ```
@@ -127,7 +127,12 @@ While southeastern states account for most volume, late deliveries concentrate h
 - **One-Time Purchasers**: 90,557 (**97.00%**)
 - **Repeat Purchasers ($\ge$ 2 orders)**: 2,801 (**3.00%**)
 - **Maximum Orders by Single Person**: 15 orders
-- **Key Business Takeaway**: With 97% of customers buying only once, claims that "late deliveries destroy repeat purchase rates" are statistically weak. Instead, **the true business cost of late delivery is marketplace reputation, marketing CAC waste, and vendor review penalties**.
+- **First-Delivered-Order Repeat Split (On-Time vs. Late)** (`order_status = 'delivered'` with non-null delivery date):
+  - **On-Time first delivered order**: `2,609 / 85,745` repeat (**3.04%**)
+  - **Late first delivered order**: `192 / 7,605` repeat (**2.52%**)
+  - **Difference**: **−0.52 pp (−17.0% relative)**, `z = −2.54`, `p = 0.011`, 95% CI `[−0.89%, −0.15%]`
+  - **Right-censoring check** (`≤ Feb 2018`, `≥ 6 mo` follow-up): **4.04%** vs **3.19%** (**−0.86 pp / −21.2% rel**, `p = 0.0060`)
+- **Key Business Takeaway**: In **relative terms**, late first orders significantly reduce repeat purchases (−17.0% overall; −21.2% with ≥6 months follow-up). In **absolute terms** on a 3% baseline, review-score damage, brand trust, and marketing CAC waste remain the larger lever.
 
 ---
 
@@ -157,7 +162,7 @@ A complete Power BI implementation guide is documented in [`dashboard/dax_and_po
 
 An audit validation spreadsheet was programmatically created via `openpyxl`:
 - **File**: [`dashboard/olist_sql_reconciliation.xlsx`](file:///c:/Users/ratan/OneDrive/Desktop/DA%20projects/dashboard/olist_sql_reconciliation.xlsx)
-- **Executive Sheet**: Side-by-side reconciliation of SQL fact engine vs Power BI model targets, showing 0.00 variance and highlighting the Cartesian join trap.
+- **Executive Sheet**: SQL baseline metrics and Cartesian join-trap audit with blank Power BI paste-in slots and live `PENDING` / variance formulas for comparison against refreshed Power BI exports.
 - **Monthly MoM Sheet**: 20-month financial and logistics reconciliation comparing SQL `LAG()` against Power BI `DATEADD()`.
 
 ---

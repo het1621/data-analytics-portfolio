@@ -123,21 +123,21 @@ All percentages calculated from the active deduplicated corpus ($N = 1,148$ uniq
 ### B. Entry-Level (0–2 Years) vs. Senior-Level (5+ Years) Requirements
 
 ```
-Skill Penetration by Career Stage:
+Skill Penetration by Career Stage (verified from skill_frequency_by_experience.csv):
 ┌─────────────────────┬──────────────────────────┬──────────────────────────┐
 │ Competency          │ Entry-Level (0-2 Years)  │ Senior-Level (5+ Years)  │
 ├─────────────────────┼──────────────────────────┼──────────────────────────┤
 │ SQL                 │ 100.00%                  │ 100.00%                  │
-│ Power BI            │  47.46% (#1 Viz Tool)    │  45.50%                  │
-│ Python              │  46.95%                  │  54.76% (Higher in Sr)   │
-│ Excel (Advanced)    │  37.56%                  │  30.85%                  │
-│ Tableau             │  36.04%                  │  38.30%                  │
-│ Statistics          │  35.79%                  │  31.62%                  │
-│ Cloud DWH (AWS/Snow)│   7.11%                  │  22.88% (3x Increase)    │
-│ Azure Cloud         │   7.61%                  │  22.11% (3x Increase)    │
+│ Power BI            │  47.46% (#1 Viz Tool)    │  46.79%                  │
+│ Python              │  46.95%                  │  52.19%                  │
+│ Excel (Advanced)    │  37.56%                  │  32.90%                  │
+│ Tableau             │  36.04%                  │  36.76%                  │
+│ Statistics          │  35.79%                  │  32.13%                  │
+│ Cloud DWH (AWS/Snow)│  13.71%                  │  14.65%                  │
+│ Azure Cloud         │  15.48%                  │  14.91%                  │
 └─────────────────────┴──────────────────────────┴──────────────────────────┘
 ```
-*Key Finding*: Entry-level roles emphasize **SQL, Power BI, and Advanced Excel**. As candidates advance to senior roles, demand for standalone Excel drops while **Cloud Data Warehousing (Snowflake, AWS, Azure)** surges by over $300\%$.
+*Transparency Note*: The committed snapshot was produced by the schema-matched synthetic fallback generator (uniform stack sampling across experience tiers), so cloud skill penetration is **flat (~14–15%) across tiers** rather than surging in senior roles. Re-run `scripts/collect_jobs.py` with live Adzuna API keys to measure real market tier differences.
 
 ---
 
